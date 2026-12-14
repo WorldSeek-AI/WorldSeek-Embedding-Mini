@@ -1,6 +1,5 @@
 ---
 license: apache-2.0
-base_model: google/embeddinggemma-2
 pipeline_tag: feature-extraction
 language:
   - multilingual
@@ -39,7 +38,25 @@ WorldSeek-Embedding-Mini encodes text, images and image–text pairs into one sp
 ## Resources
 
 - Website: https://www.worldseek-ai.com/
+- ModelScope: https://modelscope.cn/models/WorldSeek-AI/WorldSeek-Embedding-Mini
+- Hugging Face: https://huggingface.co/WorldSeek-AI/WorldSeek-Embedding-Mini
 - Technical report: coming soon
+
+---
+
+## Model Files
+
+| Format and directory | Engine | Model files | Download with supporting files | Files |
+| --- | --- | ---: | ---: | --- |
+| SafeTensors<br>`WorldSeek-Embedding-Mini/` | vLLM with the bundled plugin · NVIDIA GPU | 196.15 MB | **228.49 MB** | [model.safetensors](WorldSeek-Embedding-Mini/model.safetensors) |
+| GGUF mixed34<br>`WorldSeek-Embedding-Mini-GGUF/` | llama.cpp · CUDA | 283.04 MB | **283.04 MB** | [WorldSeek-Embedding-Mini-mixed34.gguf](WorldSeek-Embedding-Mini-GGUF/WorldSeek-Embedding-Mini-mixed34.gguf)<br>[mmproj-WorldSeek-Embedding-Mini-mixed34.gguf](WorldSeek-Embedding-Mini-GGUF/mmproj-WorldSeek-Embedding-Mini-mixed34.gguf) |
+| ONNX desktop<br>`WorldSeek-Embedding-Mini-ONNX/` | ONNX Runtime · CPU / NVIDIA CUDA / DirectML | 224.74 MB | **228.23 MB** | [desktop-text-native34.onnx](WorldSeek-Embedding-Mini-ONNX/desktop-text-native34.onnx)<br>[desktop-text-native34.weights](WorldSeek-Embedding-Mini-ONNX/desktop-text-native34.weights)<br>[desktop-vision-native34-960x672.onnx](WorldSeek-Embedding-Mini-ONNX/desktop-vision-native34-960x672.onnx)<br>[native-embedding.bin](WorldSeek-Embedding-Mini-ONNX/native-embedding.bin) |
+| ONNX Android<br>`WorldSeek-Embedding-Mini-ONNX-QNN/` | ONNX Runtime · Qualcomm QNN HTP | 214.15 MB | **223.55 MB** | [text-body-native34.onnx](WorldSeek-Embedding-Mini-ONNX-QNN/text-body-native34.onnx)<br>[vision70-native34.onnx](WorldSeek-Embedding-Mini-ONNX-QNN/vision70-native34.onnx)<br>[mini-shared.weights](WorldSeek-Embedding-Mini-ONNX-QNN/mini-shared.weights)<br>[native-embedding.bin](WorldSeek-Embedding-Mini-ONNX-QNN/native-embedding.bin) |
+
+- SafeTensors keeps the trained quantization codes and needs the bundled tokenizer, configuration and plugin; the directory contains the standard `tokenizer.json` (32.17 MB).
+- GGUF re-quantizes the weights and stores the text backbone and the vision projector separately; the projector is the file with the `mmproj-` prefix, and its position-embedding table is stored in FP16. The tokenizer is built into the text GGUF.
+- The ONNX desktop version keeps the trained quantization codes without activation quantization, accepts variable sequence lengths and encodes images at 960×672. The Android version runs on the NPU of Snapdragon phones through Qualcomm QNN; for this it fixes its input shapes, quantizes activations and encodes images at 480×336. Both downloads include the compressed tokenizer and scripts; the Android one also includes the deployment scripts, the compiled arm64 programs and their sources.
+- Sizes are in bytes, 1 MB = 1,000,000 bytes. Inference engines, drivers and system runtimes are installed separately.
 
 ---
 
@@ -57,8 +74,9 @@ WorldSeek-Embedding-Mini encodes text, images and image–text pairs into one sp
 WorldSeek-Embedding-Mini uses the text–image architecture of EmbeddingGemma 2 without modification, with the audio branch removed. Images are cut into 16×16 patches and pass a 16-layer vision encoder, 3×3 pooling and a 768 → 512 projection; the resulting visual tokens fill the image slots of the text sequence. Each of the 24 text-encoder layers applies attention, a gated feed-forward network and a per-layer-embedding (PLE) branch. The embedding is the masked mean of all tokens, projected to 768 dimensions and L2-normalized.
 
 <p align="center">
-  <img src="./image/architecture-EN.png" alt="WorldSeek-Embedding-Mini architecture" width="100%">
+  <img src="./image/architecture-EN.png" alt="WorldSeek-Embedding-Mini architecture" width="90%">
 </p>
+
 
 All linear layers are quantized in groups of 128 weights, each group storing a 16-bit scale and a 4-bit zero point. Attention and PLE layers use 4 bits; feed-forward layers use 3 bits in the first 18 text layers and the first 10 vision layers and 4 bits in the others. The token-embedding table uses 3 bits in groups of 256, with the 24 special-token rows kept unquantized. Across all 438.8M parameters this is 3.58 bits per parameter, scales and zero points included. At inference the kernels expand weight tiles to bf16 and accumulate in fp32, so the low bit widths reduce storage and memory traffic, not arithmetic precision.
 
@@ -106,7 +124,7 @@ The gain comes mainly from the 20 in-distribution tasks (62.7), whose training s
   <img src="./image/MMTEB-EN.png" alt="MMTEB text benchmark" width="100%">
 </p>
 
-On text the model is slightly below its source: 57.8 Mean (Task) against 60.5 for the source re-run with the same pipeline. Retrieval is on par (60.4 vs. 60.5); the gap comes mainly from classification (−5.0 points) and bitext mining (−4.6 points).
+On text retrieval the model scores 60.4 at 22% of its source's size, on par with the source's 60.5 and above BGE-M3 (54.6) and mE5-large-instruct (57.1). Mean (Task) is 57.8 (60.5 for the source re-run with the same pipeline); the gap comes mainly from classification (−5.0 points) and bitext mining (−4.6 points).
 
 ### Inference speed and format consistency
 
@@ -125,22 +143,6 @@ Accuracy of the formats on the GQA task of MMEB-V2: 1,000 questions, each ranked
 | AMD EPYC 9335 · ONNX Runtime CPU | ONNX desktop | 72.80% | 73.98% |
 
 On an RTX PRO 6000 the ONNX desktop version encodes a 128-token text in about 17 ms and a 960×672 image with 16 text tokens in about 49 ms (inference only, excluding loading and preprocessing).
-
----
-
-## Model Files
-
-| Format and directory | Engine | Model files | Download with supporting files | Files |
-| --- | --- | ---: | ---: | --- |
-| SafeTensors<br>`WorldSeek-Embedding-Mini/` | vLLM with the bundled plugin · NVIDIA GPU | 196.15 MB | **228.49 MB** | [model.safetensors](WorldSeek-Embedding-Mini/model.safetensors) |
-| GGUF mixed34<br>`WorldSeek-Embedding-Mini-GGUF/` | llama.cpp · CUDA | 283.04 MB | **283.04 MB** | [WorldSeek-Embedding-Mini-mixed34.gguf](WorldSeek-Embedding-Mini-GGUF/WorldSeek-Embedding-Mini-mixed34.gguf)<br>[mmproj-WorldSeek-Embedding-Mini-mixed34.gguf](WorldSeek-Embedding-Mini-GGUF/mmproj-WorldSeek-Embedding-Mini-mixed34.gguf) |
-| ONNX desktop<br>`WorldSeek-Embedding-Mini-ONNX/` | ONNX Runtime · CPU / NVIDIA CUDA / DirectML | 224.74 MB | **228.23 MB** | [desktop-text-native34.onnx](WorldSeek-Embedding-Mini-ONNX/desktop-text-native34.onnx)<br>[desktop-text-native34.weights](WorldSeek-Embedding-Mini-ONNX/desktop-text-native34.weights)<br>[desktop-vision-native34-960x672.onnx](WorldSeek-Embedding-Mini-ONNX/desktop-vision-native34-960x672.onnx)<br>[native-embedding.bin](WorldSeek-Embedding-Mini-ONNX/native-embedding.bin) |
-| ONNX Android<br>`WorldSeek-Embedding-Mini-ONNX-QNN/` | ONNX Runtime · Qualcomm QNN HTP | 214.15 MB | **223.55 MB** | [text-body-native34.onnx](WorldSeek-Embedding-Mini-ONNX-QNN/text-body-native34.onnx)<br>[vision70-native34.onnx](WorldSeek-Embedding-Mini-ONNX-QNN/vision70-native34.onnx)<br>[mini-shared.weights](WorldSeek-Embedding-Mini-ONNX-QNN/mini-shared.weights)<br>[native-embedding.bin](WorldSeek-Embedding-Mini-ONNX-QNN/native-embedding.bin) |
-
-- SafeTensors keeps the trained quantization codes and needs the bundled tokenizer, configuration and plugin; the directory contains the standard `tokenizer.json` (32.17 MB).
-- GGUF re-quantizes the weights and stores the text backbone and the vision projector separately; the projector is the file with the `mmproj-` prefix, and its position-embedding table is stored in FP16. The tokenizer is built into the text GGUF.
-- The ONNX desktop version keeps the trained quantization codes without activation quantization, accepts variable sequence lengths and encodes images at 960×672. The Android version runs on the NPU of Snapdragon phones through Qualcomm QNN; for this it fixes its input shapes, quantizes activations and encodes images at 480×336. Both downloads include the compressed tokenizer and scripts; the Android one also includes the deployment scripts, the compiled arm64 programs and their sources.
-- Sizes are in bytes, 1 MB = 1,000,000 bytes. Inference engines, drivers and system runtimes are installed separately.
 
 ---
 
@@ -320,7 +322,7 @@ To rebuild the worker from source, set `ANDROID_NDK_HOME`, `NDK_HOST_TAG`, `ORT_
 
 ## Limitations
 
-- **Text tasks**: MMTEB Mean (Task) is 2.7 points below the source, with the largest gaps in classification and bitext mining. For workloads dominated by text classification or cross-lingual alignment, use the original EmbeddingGemma 2.
+- **Text classification and bitext mining are weaker**: these two task types score 4 to 5 points below the source; for workloads dominated by them, evaluate on your own data first.
 - **Gap to larger models**: image scores remain clearly below multimodal embedders of 2B parameters and more, most of all on question answering.
 - **Out-of-distribution tasks**: the MMEB-V2 gain comes mainly from in-distribution tasks; out-of-distribution tasks are on par with the source, without a clear gain.
 - **Visual-token budget**: lowering the budget from 280 to 140 visual tokens per image costs about 2 points on MMEB-V2 (60.8 → 58.7).
@@ -350,7 +352,9 @@ If you use this model in research or a project, please cite this release togethe
   title        = {WorldSeek-Embedding-Mini},
   author       = {{WorldSeek Team}},
   year         = {2026},
-  howpublished = {Model release}
+  howpublished = {Model release},
+  url          = {https://huggingface.co/WorldSeek-AI/WorldSeek-Embedding-Mini},
+  note         = {ModelScope: https://modelscope.cn/models/WorldSeek-AI/WorldSeek-Embedding-Mini}
 }
 ```
 

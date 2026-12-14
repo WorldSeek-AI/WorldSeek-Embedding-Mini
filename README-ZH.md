@@ -20,7 +20,25 @@ WorldSeek-Embedding-Mini 把文本、图像和图文组合编码为同一空间�
 ## 资源
 
 - 官网：https://www.worldseek-ai.com/
+- ModelScope: https://modelscope.cn/models/WorldSeek-AI/WorldSeek-Embedding-Mini
+- Hugging Face: https://huggingface.co/WorldSeek-AI/WorldSeek-Embedding-Mini 
 - 技术报告：即将发布
+
+---
+
+## 模型文件
+
+| 格式及仓库内目录 | 适用引擎 | 模型文件大小 | 含配套文件的下载大小 | 模型文件 |
+| --- | --- | ---: | ---: | --- |
+| SafeTensors<br>`WorldSeek-Embedding-Mini/` | vLLM 加随附插件 · NVIDIA GPU | 196.15 MB | **228.49 MB** | [model.safetensors](WorldSeek-Embedding-Mini/model.safetensors) |
+| GGUF mixed34<br>`WorldSeek-Embedding-Mini-GGUF/` | llama.cpp · CUDA | 283.04 MB | **283.04 MB** | [WorldSeek-Embedding-Mini-mixed34.gguf](WorldSeek-Embedding-Mini-GGUF/WorldSeek-Embedding-Mini-mixed34.gguf)<br>[mmproj-WorldSeek-Embedding-Mini-mixed34.gguf](WorldSeek-Embedding-Mini-GGUF/mmproj-WorldSeek-Embedding-Mini-mixed34.gguf) |
+| ONNX 电脑版<br>`WorldSeek-Embedding-Mini-ONNX/` | ONNX Runtime · CPU / NVIDIA CUDA / DirectML | 224.74 MB | **228.23 MB** | [desktop-text-native34.onnx](WorldSeek-Embedding-Mini-ONNX/desktop-text-native34.onnx)<br>[desktop-text-native34.weights](WorldSeek-Embedding-Mini-ONNX/desktop-text-native34.weights)<br>[desktop-vision-native34-960x672.onnx](WorldSeek-Embedding-Mini-ONNX/desktop-vision-native34-960x672.onnx)<br>[native-embedding.bin](WorldSeek-Embedding-Mini-ONNX/native-embedding.bin) |
+| ONNX 手机版<br>`WorldSeek-Embedding-Mini-ONNX-QNN/` | ONNX Runtime · 高通 QNN HTP | 214.15 MB | **223.55 MB** | [text-body-native34.onnx](WorldSeek-Embedding-Mini-ONNX-QNN/text-body-native34.onnx)<br>[vision70-native34.onnx](WorldSeek-Embedding-Mini-ONNX-QNN/vision70-native34.onnx)<br>[mini-shared.weights](WorldSeek-Embedding-Mini-ONNX-QNN/mini-shared.weights)<br>[native-embedding.bin](WorldSeek-Embedding-Mini-ONNX-QNN/native-embedding.bin) |
+
+- SafeTensors 保留训练得到的量化码，加载时需要配套的分词器、配置和插件；目录内含标准分词器 `tokenizer.json`（32.17 MB）。
+- GGUF 将权重重新量化，文本主干与视觉投影器分别存放；视觉投影器是带 `mmproj-` 前缀的文件，其中的位置嵌入表以 FP16 保存。分词器内置于文本 GGUF 中。
+- ONNX 电脑版保留训练得到的量化码，不做激活值量化，序列长度可变，图片按 960×672 编码。手机版通过高通 QNN 在骁龙手机的 NPU 上运行，为此固定了输入形状并做了激活值量化，图片按 480×336 编码。两者的下载大小都包含压缩分词器和脚本；手机版还包含部署脚本、已编译的 arm64 程序和源码。
+- 大小按字节数计算，1 MB = 1,000,000 字节。推理引擎、驱动和系统运行库需另行安装。
 
 ---
 
@@ -87,7 +105,7 @@ WorldSeek-Embedding-Mini 使用 EmbeddingGemma 2 的文本–图像结构，未�
   <img src="./image/MMTEB-ZH.png" alt="MMTEB 文本 benchmark 对比" width="90%">
 </p>
 
-文本侧比源模型略低：按任务平均 57.8 分，源模型用同一套流程复跑为 60.5 分。检索一项基本持平（60.4 对 60.5），差距主要来自分类（−5.0 分）和双语挖掘（−4.6 分）。
+在文本检索上，WorldSeek-Embedding-Mini 以源模型 22% 的体积拿到 60.4 分，与源模型的 60.5 分持平，也高于 BGE-M3（54.6）和 mE5-large-instruct（57.1）。按任务平均为 57.8 分（源模型用同一套流程复跑为 60.5 分），差距主要来自分类（−5.0 分）和双语挖掘（−4.6 分）。
 
 ### 推理速度与格式一致性
 
@@ -106,22 +124,6 @@ WorldSeek-Embedding-Mini 使用 EmbeddingGemma 2 的文本–图像结构，未�
 | AMD EPYC 9335 · ONNX Runtime CPU | ONNX 电脑版 | 72.80% | 73.98% |
 
 ONNX 电脑版在 RTX PRO 6000 上编码一条 128 token 文本约 17 毫秒，一张 960×672 图片加 16 个正文 token 约 49 毫秒（只计推理，不含加载和预处理）。
-
----
-
-## 模型文件
-
-| 格式及仓库内目录 | 适用引擎 | 模型文件大小 | 含配套文件的下载大小 | 模型文件 |
-| --- | --- | ---: | ---: | --- |
-| SafeTensors<br>`WorldSeek-Embedding-Mini/` | vLLM 加随附插件 · NVIDIA GPU | 196.15 MB | **228.49 MB** | [model.safetensors](WorldSeek-Embedding-Mini/model.safetensors) |
-| GGUF mixed34<br>`WorldSeek-Embedding-Mini-GGUF/` | llama.cpp · CUDA | 283.04 MB | **283.04 MB** | [WorldSeek-Embedding-Mini-mixed34.gguf](WorldSeek-Embedding-Mini-GGUF/WorldSeek-Embedding-Mini-mixed34.gguf)<br>[mmproj-WorldSeek-Embedding-Mini-mixed34.gguf](WorldSeek-Embedding-Mini-GGUF/mmproj-WorldSeek-Embedding-Mini-mixed34.gguf) |
-| ONNX 电脑版<br>`WorldSeek-Embedding-Mini-ONNX/` | ONNX Runtime · CPU / NVIDIA CUDA / DirectML | 224.74 MB | **228.23 MB** | [desktop-text-native34.onnx](WorldSeek-Embedding-Mini-ONNX/desktop-text-native34.onnx)<br>[desktop-text-native34.weights](WorldSeek-Embedding-Mini-ONNX/desktop-text-native34.weights)<br>[desktop-vision-native34-960x672.onnx](WorldSeek-Embedding-Mini-ONNX/desktop-vision-native34-960x672.onnx)<br>[native-embedding.bin](WorldSeek-Embedding-Mini-ONNX/native-embedding.bin) |
-| ONNX 手机版<br>`WorldSeek-Embedding-Mini-ONNX-QNN/` | ONNX Runtime · 高通 QNN HTP | 214.15 MB | **223.55 MB** | [text-body-native34.onnx](WorldSeek-Embedding-Mini-ONNX-QNN/text-body-native34.onnx)<br>[vision70-native34.onnx](WorldSeek-Embedding-Mini-ONNX-QNN/vision70-native34.onnx)<br>[mini-shared.weights](WorldSeek-Embedding-Mini-ONNX-QNN/mini-shared.weights)<br>[native-embedding.bin](WorldSeek-Embedding-Mini-ONNX-QNN/native-embedding.bin) |
-
-- SafeTensors 保留训练得到的量化码，加载时需要配套的分词器、配置和插件；目录内含标准分词器 `tokenizer.json`（32.17 MB）。
-- GGUF 将权重重新量化，文本主干与视觉投影器分别存放；视觉投影器是带 `mmproj-` 前缀的文件，其中的位置嵌入表以 FP16 保存。分词器内置于文本 GGUF 中。
-- ONNX 电脑版保留训练得到的量化码，不做激活值量化，序列长度可变，图片按 960×672 编码。手机版通过高通 QNN 在骁龙手机的 NPU 上运行，为此固定了输入形状并做了激活值量化，图片按 480×336 编码。两者的下载大小都包含压缩分词器和脚本；手机版还包含部署脚本、已编译的 arm64 程序和源码。
-- 大小按字节数计算，1 MB = 1,000,000 字节。推理引擎、驱动和系统运行库需另行安装。
 
 ---
 
@@ -298,7 +300,7 @@ curl -fsS http://PHONE_IP:8081/v1/embeddings \
 
 ## 局限性
 
-- **文本任务**：MMTEB 按任务平均比源模型低 2.7 分，分类和双语挖掘差距最大。以文本分类或跨语言对齐为主的场景，建议直接使用原版 EmbeddingGemma 2。
+- **文本分类和双语挖掘偏弱**：这两类任务比源模型低 4 到 5 分，以它们为主的场景，建议先在自己的数据上评估。
 - **与大模型的差距**：图像分数仍明显低于 2B 及以上的多模态嵌入模型，问答类任务差距最大。
 - **分布外任务**：MMEB-V2 的提升主要来自分布内任务；分布外任务与源模型基本持平，没有明显提升。
 - **视觉 token 预算**：每张图从 280 个视觉 token 降到 140 个，MMEB-V2 约降 2 分（60.8 → 58.7）。
@@ -328,7 +330,9 @@ WorldSeek-Embedding-Mini 以 [Google EmbeddingGemma 2](https://huggingface.co/go
   title        = {WorldSeek-Embedding-Mini},
   author       = {{WorldSeek Team}},
   year         = {2026},
-  howpublished = {Model release}
+  howpublished = {Model release},
+  url          = {https://huggingface.co/WorldSeek-AI/WorldSeek-Embedding-Mini},
+  note         = {ModelScope: https://modelscope.cn/models/WorldSeek-AI/WorldSeek-Embedding-Mini}
 }
 ```
 
