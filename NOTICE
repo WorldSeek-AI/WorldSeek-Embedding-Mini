@@ -1,0 +1,23 @@
+WorldSeek VL-Embedding MINI
+Copyright (c) 2026 WorldSeek
+
+This model is released under the Apache License, Version 2.0 (see LICENSE).
+
+Upstream models and their terms
+--------------------------------
+
+1. Google EmbeddingGemma 2 (google/embeddinggemma-2)
+   Licensed under the Apache License, Version 2.0.
+   Use and deployment must adhere to the Gemma Prohibited Use Policy:
+   https://ai.google.dev/gemma/prohibited_use_policy
+
+2. Qwen3-VL-Embedding-8B (Qwen/Qwen3-VL-Embedding-8B)
+   Licensed under the Apache License, Version 2.0.
+   Used as a distillation teacher.
+
+3. WeMM-Embedding-9B (tencent/WeMM-Embedding-9B)
+   Licensed under the Apache License, Version 2.0.
+   Used as a distillation teacher.
+
+This model is not affiliated with, endorsed by, or sponsored by Google,
+Alibaba, or Tencent.

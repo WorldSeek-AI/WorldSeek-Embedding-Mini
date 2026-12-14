@@ -1,0 +1,6620 @@
+{
+ "format": "worldseek_mini_mixed34_H_v1",
+ "model_name": "WorldSeek-VL-Embedding-MINI-M6.6-formatH",
+ "source_checkpoint_sha256": "d68794bccb5d4cf3dd4519f1ab430526c44fb7cbc35cb2662f6a30757b2c02f4",
+ "source_checkpoint": "mini_m66_fp32_masters.safetensors",
+ "quant_config": "m65_H_g128_text_attn+text_mlp3+text_mlp4+vision_attn+vision_mlp3+vision_mlp4_else_g256",
+ "quant_config_sha256": "2e68a00297eb69ddf31828423709f355ba082e657a87983cb081f63d045604c8",
+ "weight_bits": "Trained 3/4-bit codes (asymmetric min/max; group 128 for all linear layers, 256 for the token embedding and the two vision position tables), FP16 scales, uint4 zero points; BF16 dense tensors and 24 BF16 special-token embedding rows.",
+ "quantization_changed": false,
+ "activations": "BF16",
+ "runtime_codes": "4-bit containers for exact Triton kernels",
+ "model_safetensors_sha256": "3f05e6f0d8057967e485a924d54343fab6ac85f11566d3f36b082d8c50fe2c49",
+ "entries": {
+  "language_model.embed_tokens": {
+   "kind": "embedding",
+   "key": "q0",
+   "shape": [
+    262144,
+    512
+   ],
+   "bits": 3,
+   "group": 256,
+   "parameters": 134217728,
+   "zero_shape": [
+    262144,
+    2
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.0.mlp.down_proj": {
+   "kind": "linear",
+   "key": "q1",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.0.mlp.gate_proj": {
+   "kind": "linear",
+   "key": "q2",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.0.mlp.up_proj": {
+   "kind": "linear",
+   "key": "q3",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.0.ple_block.per_layer_input_gate": {
+   "kind": "linear",
+   "key": "q4",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.0.ple_block.per_layer_projection": {
+   "kind": "linear",
+   "key": "q5",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.0.self_attn.k_proj": {
+   "kind": "linear",
+   "key": "q6",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.0.self_attn.o_proj": {
+   "kind": "linear",
+   "key": "q7",
+   "shape": [
+    512,
+    1024
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    512,
+    8
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.0.self_attn.q_proj": {
+   "kind": "linear",
+   "key": "q8",
+   "shape": [
+    1024,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    1024,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.0.self_attn.v_proj": {
+   "kind": "linear",
+   "key": "q9",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.1.mlp.down_proj": {
+   "kind": "linear",
+   "key": "q10",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.1.mlp.gate_proj": {
+   "kind": "linear",
+   "key": "q11",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.1.mlp.up_proj": {
+   "kind": "linear",
+   "key": "q12",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.1.ple_block.per_layer_input_gate": {
+   "kind": "linear",
+   "key": "q13",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.1.ple_block.per_layer_projection": {
+   "kind": "linear",
+   "key": "q14",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.1.self_attn.k_proj": {
+   "kind": "linear",
+   "key": "q15",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.1.self_attn.o_proj": {
+   "kind": "linear",
+   "key": "q16",
+   "shape": [
+    512,
+    1024
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    512,
+    8
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.1.self_attn.q_proj": {
+   "kind": "linear",
+   "key": "q17",
+   "shape": [
+    1024,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    1024,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.1.self_attn.v_proj": {
+   "kind": "linear",
+   "key": "q18",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.10.mlp.down_proj": {
+   "kind": "linear",
+   "key": "q19",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.10.mlp.gate_proj": {
+   "kind": "linear",
+   "key": "q20",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.10.mlp.up_proj": {
+   "kind": "linear",
+   "key": "q21",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.10.ple_block.per_layer_input_gate": {
+   "kind": "linear",
+   "key": "q22",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.10.ple_block.per_layer_projection": {
+   "kind": "linear",
+   "key": "q23",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.10.self_attn.k_proj": {
+   "kind": "linear",
+   "key": "q24",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.10.self_attn.o_proj": {
+   "kind": "linear",
+   "key": "q25",
+   "shape": [
+    512,
+    1024
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    512,
+    8
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.10.self_attn.q_proj": {
+   "kind": "linear",
+   "key": "q26",
+   "shape": [
+    1024,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    1024,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.10.self_attn.v_proj": {
+   "kind": "linear",
+   "key": "q27",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.11.mlp.down_proj": {
+   "kind": "linear",
+   "key": "q28",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.11.mlp.gate_proj": {
+   "kind": "linear",
+   "key": "q29",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.11.mlp.up_proj": {
+   "kind": "linear",
+   "key": "q30",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.11.ple_block.per_layer_input_gate": {
+   "kind": "linear",
+   "key": "q31",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.11.ple_block.per_layer_projection": {
+   "kind": "linear",
+   "key": "q32",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.11.self_attn.k_proj": {
+   "kind": "linear",
+   "key": "q33",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.11.self_attn.o_proj": {
+   "kind": "linear",
+   "key": "q34",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.11.self_attn.q_proj": {
+   "kind": "linear",
+   "key": "q35",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.11.self_attn.v_proj": {
+   "kind": "linear",
+   "key": "q36",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.12.mlp.down_proj": {
+   "kind": "linear",
+   "key": "q37",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.12.mlp.gate_proj": {
+   "kind": "linear",
+   "key": "q38",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.12.mlp.up_proj": {
+   "kind": "linear",
+   "key": "q39",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.12.ple_block.per_layer_input_gate": {
+   "kind": "linear",
+   "key": "q40",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.12.ple_block.per_layer_projection": {
+   "kind": "linear",
+   "key": "q41",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.12.self_attn.k_proj": {
+   "kind": "linear",
+   "key": "q42",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.12.self_attn.o_proj": {
+   "kind": "linear",
+   "key": "q43",
+   "shape": [
+    512,
+    1024
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    512,
+    8
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.12.self_attn.q_proj": {
+   "kind": "linear",
+   "key": "q44",
+   "shape": [
+    1024,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    1024,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.12.self_attn.v_proj": {
+   "kind": "linear",
+   "key": "q45",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.13.mlp.down_proj": {
+   "kind": "linear",
+   "key": "q46",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.13.mlp.gate_proj": {
+   "kind": "linear",
+   "key": "q47",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.13.mlp.up_proj": {
+   "kind": "linear",
+   "key": "q48",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.13.ple_block.per_layer_input_gate": {
+   "kind": "linear",
+   "key": "q49",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.13.ple_block.per_layer_projection": {
+   "kind": "linear",
+   "key": "q50",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.13.self_attn.k_proj": {
+   "kind": "linear",
+   "key": "q51",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.13.self_attn.o_proj": {
+   "kind": "linear",
+   "key": "q52",
+   "shape": [
+    512,
+    1024
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    512,
+    8
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.13.self_attn.q_proj": {
+   "kind": "linear",
+   "key": "q53",
+   "shape": [
+    1024,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    1024,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.13.self_attn.v_proj": {
+   "kind": "linear",
+   "key": "q54",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.14.mlp.down_proj": {
+   "kind": "linear",
+   "key": "q55",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.14.mlp.gate_proj": {
+   "kind": "linear",
+   "key": "q56",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.14.mlp.up_proj": {
+   "kind": "linear",
+   "key": "q57",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.14.ple_block.per_layer_input_gate": {
+   "kind": "linear",
+   "key": "q58",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.14.ple_block.per_layer_projection": {
+   "kind": "linear",
+   "key": "q59",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.14.self_attn.k_proj": {
+   "kind": "linear",
+   "key": "q60",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.14.self_attn.o_proj": {
+   "kind": "linear",
+   "key": "q61",
+   "shape": [
+    512,
+    1024
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    512,
+    8
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.14.self_attn.q_proj": {
+   "kind": "linear",
+   "key": "q62",
+   "shape": [
+    1024,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    1024,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.14.self_attn.v_proj": {
+   "kind": "linear",
+   "key": "q63",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.15.mlp.down_proj": {
+   "kind": "linear",
+   "key": "q64",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.15.mlp.gate_proj": {
+   "kind": "linear",
+   "key": "q65",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.15.mlp.up_proj": {
+   "kind": "linear",
+   "key": "q66",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.15.ple_block.per_layer_input_gate": {
+   "kind": "linear",
+   "key": "q67",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.15.ple_block.per_layer_projection": {
+   "kind": "linear",
+   "key": "q68",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.15.self_attn.k_proj": {
+   "kind": "linear",
+   "key": "q69",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.15.self_attn.o_proj": {
+   "kind": "linear",
+   "key": "q70",
+   "shape": [
+    512,
+    1024
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    512,
+    8
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.15.self_attn.q_proj": {
+   "kind": "linear",
+   "key": "q71",
+   "shape": [
+    1024,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    1024,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.15.self_attn.v_proj": {
+   "kind": "linear",
+   "key": "q72",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.16.mlp.down_proj": {
+   "kind": "linear",
+   "key": "q73",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.16.mlp.gate_proj": {
+   "kind": "linear",
+   "key": "q74",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.16.mlp.up_proj": {
+   "kind": "linear",
+   "key": "q75",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.16.ple_block.per_layer_input_gate": {
+   "kind": "linear",
+   "key": "q76",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.16.ple_block.per_layer_projection": {
+   "kind": "linear",
+   "key": "q77",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.16.self_attn.k_proj": {
+   "kind": "linear",
+   "key": "q78",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.16.self_attn.o_proj": {
+   "kind": "linear",
+   "key": "q79",
+   "shape": [
+    512,
+    1024
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    512,
+    8
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.16.self_attn.q_proj": {
+   "kind": "linear",
+   "key": "q80",
+   "shape": [
+    1024,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    1024,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.16.self_attn.v_proj": {
+   "kind": "linear",
+   "key": "q81",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.17.mlp.down_proj": {
+   "kind": "linear",
+   "key": "q82",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.17.mlp.gate_proj": {
+   "kind": "linear",
+   "key": "q83",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.17.mlp.up_proj": {
+   "kind": "linear",
+   "key": "q84",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.17.ple_block.per_layer_input_gate": {
+   "kind": "linear",
+   "key": "q85",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.17.ple_block.per_layer_projection": {
+   "kind": "linear",
+   "key": "q86",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.17.self_attn.k_proj": {
+   "kind": "linear",
+   "key": "q87",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.17.self_attn.o_proj": {
+   "kind": "linear",
+   "key": "q88",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.17.self_attn.q_proj": {
+   "kind": "linear",
+   "key": "q89",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.17.self_attn.v_proj": {
+   "kind": "linear",
+   "key": "q90",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.18.mlp.down_proj": {
+   "kind": "linear",
+   "key": "q91",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.18.mlp.gate_proj": {
+   "kind": "linear",
+   "key": "q92",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.18.mlp.up_proj": {
+   "kind": "linear",
+   "key": "q93",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.18.ple_block.per_layer_input_gate": {
+   "kind": "linear",
+   "key": "q94",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.18.ple_block.per_layer_projection": {
+   "kind": "linear",
+   "key": "q95",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.18.self_attn.k_proj": {
+   "kind": "linear",
+   "key": "q96",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.18.self_attn.o_proj": {
+   "kind": "linear",
+   "key": "q97",
+   "shape": [
+    512,
+    1024
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    512,
+    8
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.18.self_attn.q_proj": {
+   "kind": "linear",
+   "key": "q98",
+   "shape": [
+    1024,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    1024,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.18.self_attn.v_proj": {
+   "kind": "linear",
+   "key": "q99",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.19.mlp.down_proj": {
+   "kind": "linear",
+   "key": "q100",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.19.mlp.gate_proj": {
+   "kind": "linear",
+   "key": "q101",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.19.mlp.up_proj": {
+   "kind": "linear",
+   "key": "q102",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.19.ple_block.per_layer_input_gate": {
+   "kind": "linear",
+   "key": "q103",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.19.ple_block.per_layer_projection": {
+   "kind": "linear",
+   "key": "q104",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.19.self_attn.k_proj": {
+   "kind": "linear",
+   "key": "q105",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.19.self_attn.o_proj": {
+   "kind": "linear",
+   "key": "q106",
+   "shape": [
+    512,
+    1024
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    512,
+    8
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.19.self_attn.q_proj": {
+   "kind": "linear",
+   "key": "q107",
+   "shape": [
+    1024,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    1024,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.19.self_attn.v_proj": {
+   "kind": "linear",
+   "key": "q108",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.2.mlp.down_proj": {
+   "kind": "linear",
+   "key": "q109",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.2.mlp.gate_proj": {
+   "kind": "linear",
+   "key": "q110",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.2.mlp.up_proj": {
+   "kind": "linear",
+   "key": "q111",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.2.ple_block.per_layer_input_gate": {
+   "kind": "linear",
+   "key": "q112",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.2.ple_block.per_layer_projection": {
+   "kind": "linear",
+   "key": "q113",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.2.self_attn.k_proj": {
+   "kind": "linear",
+   "key": "q114",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.2.self_attn.o_proj": {
+   "kind": "linear",
+   "key": "q115",
+   "shape": [
+    512,
+    1024
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    512,
+    8
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.2.self_attn.q_proj": {
+   "kind": "linear",
+   "key": "q116",
+   "shape": [
+    1024,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    1024,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.2.self_attn.v_proj": {
+   "kind": "linear",
+   "key": "q117",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.20.mlp.down_proj": {
+   "kind": "linear",
+   "key": "q118",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.20.mlp.gate_proj": {
+   "kind": "linear",
+   "key": "q119",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.20.mlp.up_proj": {
+   "kind": "linear",
+   "key": "q120",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.20.ple_block.per_layer_input_gate": {
+   "kind": "linear",
+   "key": "q121",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.20.ple_block.per_layer_projection": {
+   "kind": "linear",
+   "key": "q122",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.20.self_attn.k_proj": {
+   "kind": "linear",
+   "key": "q123",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.20.self_attn.o_proj": {
+   "kind": "linear",
+   "key": "q124",
+   "shape": [
+    512,
+    1024
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    512,
+    8
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.20.self_attn.q_proj": {
+   "kind": "linear",
+   "key": "q125",
+   "shape": [
+    1024,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    1024,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.20.self_attn.v_proj": {
+   "kind": "linear",
+   "key": "q126",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.21.mlp.down_proj": {
+   "kind": "linear",
+   "key": "q127",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.21.mlp.gate_proj": {
+   "kind": "linear",
+   "key": "q128",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.21.mlp.up_proj": {
+   "kind": "linear",
+   "key": "q129",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.21.ple_block.per_layer_input_gate": {
+   "kind": "linear",
+   "key": "q130",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.21.ple_block.per_layer_projection": {
+   "kind": "linear",
+   "key": "q131",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.21.self_attn.k_proj": {
+   "kind": "linear",
+   "key": "q132",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.21.self_attn.o_proj": {
+   "kind": "linear",
+   "key": "q133",
+   "shape": [
+    512,
+    1024
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    512,
+    8
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.21.self_attn.q_proj": {
+   "kind": "linear",
+   "key": "q134",
+   "shape": [
+    1024,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    1024,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.21.self_attn.v_proj": {
+   "kind": "linear",
+   "key": "q135",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.22.mlp.down_proj": {
+   "kind": "linear",
+   "key": "q136",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.22.mlp.gate_proj": {
+   "kind": "linear",
+   "key": "q137",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.22.mlp.up_proj": {
+   "kind": "linear",
+   "key": "q138",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.22.ple_block.per_layer_input_gate": {
+   "kind": "linear",
+   "key": "q139",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.22.ple_block.per_layer_projection": {
+   "kind": "linear",
+   "key": "q140",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.22.self_attn.k_proj": {
+   "kind": "linear",
+   "key": "q141",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.22.self_attn.o_proj": {
+   "kind": "linear",
+   "key": "q142",
+   "shape": [
+    512,
+    1024
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    512,
+    8
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.22.self_attn.q_proj": {
+   "kind": "linear",
+   "key": "q143",
+   "shape": [
+    1024,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    1024,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.22.self_attn.v_proj": {
+   "kind": "linear",
+   "key": "q144",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.23.mlp.down_proj": {
+   "kind": "linear",
+   "key": "q145",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.23.mlp.gate_proj": {
+   "kind": "linear",
+   "key": "q146",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.23.mlp.up_proj": {
+   "kind": "linear",
+   "key": "q147",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.23.ple_block.per_layer_input_gate": {
+   "kind": "linear",
+   "key": "q148",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.23.ple_block.per_layer_projection": {
+   "kind": "linear",
+   "key": "q149",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.23.self_attn.k_proj": {
+   "kind": "linear",
+   "key": "q150",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.23.self_attn.o_proj": {
+   "kind": "linear",
+   "key": "q151",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.23.self_attn.q_proj": {
+   "kind": "linear",
+   "key": "q152",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.23.self_attn.v_proj": {
+   "kind": "linear",
+   "key": "q153",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.3.mlp.down_proj": {
+   "kind": "linear",
+   "key": "q154",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.3.mlp.gate_proj": {
+   "kind": "linear",
+   "key": "q155",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.3.mlp.up_proj": {
+   "kind": "linear",
+   "key": "q156",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.3.ple_block.per_layer_input_gate": {
+   "kind": "linear",
+   "key": "q157",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.3.ple_block.per_layer_projection": {
+   "kind": "linear",
+   "key": "q158",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.3.self_attn.k_proj": {
+   "kind": "linear",
+   "key": "q159",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.3.self_attn.o_proj": {
+   "kind": "linear",
+   "key": "q160",
+   "shape": [
+    512,
+    1024
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    512,
+    8
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.3.self_attn.q_proj": {
+   "kind": "linear",
+   "key": "q161",
+   "shape": [
+    1024,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    1024,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.3.self_attn.v_proj": {
+   "kind": "linear",
+   "key": "q162",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.4.mlp.down_proj": {
+   "kind": "linear",
+   "key": "q163",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.4.mlp.gate_proj": {
+   "kind": "linear",
+   "key": "q164",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.4.mlp.up_proj": {
+   "kind": "linear",
+   "key": "q165",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.4.ple_block.per_layer_input_gate": {
+   "kind": "linear",
+   "key": "q166",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.4.ple_block.per_layer_projection": {
+   "kind": "linear",
+   "key": "q167",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.4.self_attn.k_proj": {
+   "kind": "linear",
+   "key": "q168",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.4.self_attn.o_proj": {
+   "kind": "linear",
+   "key": "q169",
+   "shape": [
+    512,
+    1024
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    512,
+    8
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.4.self_attn.q_proj": {
+   "kind": "linear",
+   "key": "q170",
+   "shape": [
+    1024,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    1024,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.4.self_attn.v_proj": {
+   "kind": "linear",
+   "key": "q171",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.5.mlp.down_proj": {
+   "kind": "linear",
+   "key": "q172",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.5.mlp.gate_proj": {
+   "kind": "linear",
+   "key": "q173",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.5.mlp.up_proj": {
+   "kind": "linear",
+   "key": "q174",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.5.ple_block.per_layer_input_gate": {
+   "kind": "linear",
+   "key": "q175",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.5.ple_block.per_layer_projection": {
+   "kind": "linear",
+   "key": "q176",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.5.self_attn.k_proj": {
+   "kind": "linear",
+   "key": "q177",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.5.self_attn.o_proj": {
+   "kind": "linear",
+   "key": "q178",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.5.self_attn.q_proj": {
+   "kind": "linear",
+   "key": "q179",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.5.self_attn.v_proj": {
+   "kind": "linear",
+   "key": "q180",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.6.mlp.down_proj": {
+   "kind": "linear",
+   "key": "q181",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.6.mlp.gate_proj": {
+   "kind": "linear",
+   "key": "q182",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.6.mlp.up_proj": {
+   "kind": "linear",
+   "key": "q183",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.6.ple_block.per_layer_input_gate": {
+   "kind": "linear",
+   "key": "q184",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.6.ple_block.per_layer_projection": {
+   "kind": "linear",
+   "key": "q185",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.6.self_attn.k_proj": {
+   "kind": "linear",
+   "key": "q186",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.6.self_attn.o_proj": {
+   "kind": "linear",
+   "key": "q187",
+   "shape": [
+    512,
+    1024
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    512,
+    8
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.6.self_attn.q_proj": {
+   "kind": "linear",
+   "key": "q188",
+   "shape": [
+    1024,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    1024,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.6.self_attn.v_proj": {
+   "kind": "linear",
+   "key": "q189",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.7.mlp.down_proj": {
+   "kind": "linear",
+   "key": "q190",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.7.mlp.gate_proj": {
+   "kind": "linear",
+   "key": "q191",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.7.mlp.up_proj": {
+   "kind": "linear",
+   "key": "q192",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.7.ple_block.per_layer_input_gate": {
+   "kind": "linear",
+   "key": "q193",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.7.ple_block.per_layer_projection": {
+   "kind": "linear",
+   "key": "q194",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.7.self_attn.k_proj": {
+   "kind": "linear",
+   "key": "q195",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.7.self_attn.o_proj": {
+   "kind": "linear",
+   "key": "q196",
+   "shape": [
+    512,
+    1024
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    512,
+    8
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.7.self_attn.q_proj": {
+   "kind": "linear",
+   "key": "q197",
+   "shape": [
+    1024,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    1024,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.7.self_attn.v_proj": {
+   "kind": "linear",
+   "key": "q198",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.8.mlp.down_proj": {
+   "kind": "linear",
+   "key": "q199",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.8.mlp.gate_proj": {
+   "kind": "linear",
+   "key": "q200",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.8.mlp.up_proj": {
+   "kind": "linear",
+   "key": "q201",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.8.ple_block.per_layer_input_gate": {
+   "kind": "linear",
+   "key": "q202",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.8.ple_block.per_layer_projection": {
+   "kind": "linear",
+   "key": "q203",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.8.self_attn.k_proj": {
+   "kind": "linear",
+   "key": "q204",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.8.self_attn.o_proj": {
+   "kind": "linear",
+   "key": "q205",
+   "shape": [
+    512,
+    1024
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    512,
+    8
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.8.self_attn.q_proj": {
+   "kind": "linear",
+   "key": "q206",
+   "shape": [
+    1024,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    1024,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.8.self_attn.v_proj": {
+   "kind": "linear",
+   "key": "q207",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.9.mlp.down_proj": {
+   "kind": "linear",
+   "key": "q208",
+   "shape": [
+    512,
+    2048
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    512,
+    16
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.9.mlp.gate_proj": {
+   "kind": "linear",
+   "key": "q209",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.9.mlp.up_proj": {
+   "kind": "linear",
+   "key": "q210",
+   "shape": [
+    2048,
+    512
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 1048576,
+   "zero_shape": [
+    2048,
+    4
+   ],
+   "codec": "uint3-le"
+  },
+  "language_model.layers.9.ple_block.per_layer_input_gate": {
+   "kind": "linear",
+   "key": "q211",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.9.ple_block.per_layer_projection": {
+   "kind": "linear",
+   "key": "q212",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.9.self_attn.k_proj": {
+   "kind": "linear",
+   "key": "q213",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.9.self_attn.o_proj": {
+   "kind": "linear",
+   "key": "q214",
+   "shape": [
+    512,
+    1024
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    512,
+    8
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.9.self_attn.q_proj": {
+   "kind": "linear",
+   "key": "q215",
+   "shape": [
+    1024,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 524288,
+   "zero_shape": [
+    1024,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.layers.9.self_attn.v_proj": {
+   "kind": "linear",
+   "key": "q216",
+   "shape": [
+    512,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 262144,
+   "zero_shape": [
+    512,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "language_model.ple.per_layer_model_projection": {
+   "kind": "linear",
+   "key": "q217",
+   "shape": [
+    12288,
+    512
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 6291456,
+   "zero_shape": [
+    12288,
+    4
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.0.mlp.down_proj.linear": {
+   "kind": "linear",
+   "key": "q218",
+   "shape": [
+    768,
+    3072
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    768,
+    24
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.0.mlp.gate_proj.linear": {
+   "kind": "linear",
+   "key": "q219",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.0.mlp.up_proj.linear": {
+   "kind": "linear",
+   "key": "q220",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.0.self_attn.k_proj.linear": {
+   "kind": "linear",
+   "key": "q221",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.0.self_attn.o_proj.linear": {
+   "kind": "linear",
+   "key": "q222",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.0.self_attn.q_proj.linear": {
+   "kind": "linear",
+   "key": "q223",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.0.self_attn.v_proj.linear": {
+   "kind": "linear",
+   "key": "q224",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.1.mlp.down_proj.linear": {
+   "kind": "linear",
+   "key": "q225",
+   "shape": [
+    768,
+    3072
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    768,
+    24
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.1.mlp.gate_proj.linear": {
+   "kind": "linear",
+   "key": "q226",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.1.mlp.up_proj.linear": {
+   "kind": "linear",
+   "key": "q227",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.1.self_attn.k_proj.linear": {
+   "kind": "linear",
+   "key": "q228",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.1.self_attn.o_proj.linear": {
+   "kind": "linear",
+   "key": "q229",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.1.self_attn.q_proj.linear": {
+   "kind": "linear",
+   "key": "q230",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.1.self_attn.v_proj.linear": {
+   "kind": "linear",
+   "key": "q231",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.10.mlp.down_proj.linear": {
+   "kind": "linear",
+   "key": "q232",
+   "shape": [
+    768,
+    3072
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    768,
+    24
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.10.mlp.gate_proj.linear": {
+   "kind": "linear",
+   "key": "q233",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.10.mlp.up_proj.linear": {
+   "kind": "linear",
+   "key": "q234",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.10.self_attn.k_proj.linear": {
+   "kind": "linear",
+   "key": "q235",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.10.self_attn.o_proj.linear": {
+   "kind": "linear",
+   "key": "q236",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.10.self_attn.q_proj.linear": {
+   "kind": "linear",
+   "key": "q237",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.10.self_attn.v_proj.linear": {
+   "kind": "linear",
+   "key": "q238",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.11.mlp.down_proj.linear": {
+   "kind": "linear",
+   "key": "q239",
+   "shape": [
+    768,
+    3072
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    768,
+    24
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.11.mlp.gate_proj.linear": {
+   "kind": "linear",
+   "key": "q240",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.11.mlp.up_proj.linear": {
+   "kind": "linear",
+   "key": "q241",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.11.self_attn.k_proj.linear": {
+   "kind": "linear",
+   "key": "q242",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.11.self_attn.o_proj.linear": {
+   "kind": "linear",
+   "key": "q243",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.11.self_attn.q_proj.linear": {
+   "kind": "linear",
+   "key": "q244",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.11.self_attn.v_proj.linear": {
+   "kind": "linear",
+   "key": "q245",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.12.mlp.down_proj.linear": {
+   "kind": "linear",
+   "key": "q246",
+   "shape": [
+    768,
+    3072
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    768,
+    24
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.12.mlp.gate_proj.linear": {
+   "kind": "linear",
+   "key": "q247",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.12.mlp.up_proj.linear": {
+   "kind": "linear",
+   "key": "q248",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.12.self_attn.k_proj.linear": {
+   "kind": "linear",
+   "key": "q249",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.12.self_attn.o_proj.linear": {
+   "kind": "linear",
+   "key": "q250",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.12.self_attn.q_proj.linear": {
+   "kind": "linear",
+   "key": "q251",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.12.self_attn.v_proj.linear": {
+   "kind": "linear",
+   "key": "q252",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.13.mlp.down_proj.linear": {
+   "kind": "linear",
+   "key": "q253",
+   "shape": [
+    768,
+    3072
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    768,
+    24
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.13.mlp.gate_proj.linear": {
+   "kind": "linear",
+   "key": "q254",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.13.mlp.up_proj.linear": {
+   "kind": "linear",
+   "key": "q255",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.13.self_attn.k_proj.linear": {
+   "kind": "linear",
+   "key": "q256",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.13.self_attn.o_proj.linear": {
+   "kind": "linear",
+   "key": "q257",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.13.self_attn.q_proj.linear": {
+   "kind": "linear",
+   "key": "q258",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.13.self_attn.v_proj.linear": {
+   "kind": "linear",
+   "key": "q259",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.14.mlp.down_proj.linear": {
+   "kind": "linear",
+   "key": "q260",
+   "shape": [
+    768,
+    3072
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    768,
+    24
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.14.mlp.gate_proj.linear": {
+   "kind": "linear",
+   "key": "q261",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.14.mlp.up_proj.linear": {
+   "kind": "linear",
+   "key": "q262",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.14.self_attn.k_proj.linear": {
+   "kind": "linear",
+   "key": "q263",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.14.self_attn.o_proj.linear": {
+   "kind": "linear",
+   "key": "q264",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.14.self_attn.q_proj.linear": {
+   "kind": "linear",
+   "key": "q265",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.14.self_attn.v_proj.linear": {
+   "kind": "linear",
+   "key": "q266",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.15.mlp.down_proj.linear": {
+   "kind": "linear",
+   "key": "q267",
+   "shape": [
+    768,
+    3072
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    768,
+    24
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.15.mlp.gate_proj.linear": {
+   "kind": "linear",
+   "key": "q268",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.15.mlp.up_proj.linear": {
+   "kind": "linear",
+   "key": "q269",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.15.self_attn.k_proj.linear": {
+   "kind": "linear",
+   "key": "q270",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.15.self_attn.o_proj.linear": {
+   "kind": "linear",
+   "key": "q271",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.15.self_attn.q_proj.linear": {
+   "kind": "linear",
+   "key": "q272",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.15.self_attn.v_proj.linear": {
+   "kind": "linear",
+   "key": "q273",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.2.mlp.down_proj.linear": {
+   "kind": "linear",
+   "key": "q274",
+   "shape": [
+    768,
+    3072
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    768,
+    24
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.2.mlp.gate_proj.linear": {
+   "kind": "linear",
+   "key": "q275",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.2.mlp.up_proj.linear": {
+   "kind": "linear",
+   "key": "q276",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.2.self_attn.k_proj.linear": {
+   "kind": "linear",
+   "key": "q277",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.2.self_attn.o_proj.linear": {
+   "kind": "linear",
+   "key": "q278",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.2.self_attn.q_proj.linear": {
+   "kind": "linear",
+   "key": "q279",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.2.self_attn.v_proj.linear": {
+   "kind": "linear",
+   "key": "q280",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.3.mlp.down_proj.linear": {
+   "kind": "linear",
+   "key": "q281",
+   "shape": [
+    768,
+    3072
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    768,
+    24
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.3.mlp.gate_proj.linear": {
+   "kind": "linear",
+   "key": "q282",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.3.mlp.up_proj.linear": {
+   "kind": "linear",
+   "key": "q283",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.3.self_attn.k_proj.linear": {
+   "kind": "linear",
+   "key": "q284",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.3.self_attn.o_proj.linear": {
+   "kind": "linear",
+   "key": "q285",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.3.self_attn.q_proj.linear": {
+   "kind": "linear",
+   "key": "q286",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.3.self_attn.v_proj.linear": {
+   "kind": "linear",
+   "key": "q287",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.4.mlp.down_proj.linear": {
+   "kind": "linear",
+   "key": "q288",
+   "shape": [
+    768,
+    3072
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    768,
+    24
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.4.mlp.gate_proj.linear": {
+   "kind": "linear",
+   "key": "q289",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.4.mlp.up_proj.linear": {
+   "kind": "linear",
+   "key": "q290",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.4.self_attn.k_proj.linear": {
+   "kind": "linear",
+   "key": "q291",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.4.self_attn.o_proj.linear": {
+   "kind": "linear",
+   "key": "q292",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.4.self_attn.q_proj.linear": {
+   "kind": "linear",
+   "key": "q293",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.4.self_attn.v_proj.linear": {
+   "kind": "linear",
+   "key": "q294",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.5.mlp.down_proj.linear": {
+   "kind": "linear",
+   "key": "q295",
+   "shape": [
+    768,
+    3072
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    768,
+    24
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.5.mlp.gate_proj.linear": {
+   "kind": "linear",
+   "key": "q296",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.5.mlp.up_proj.linear": {
+   "kind": "linear",
+   "key": "q297",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.5.self_attn.k_proj.linear": {
+   "kind": "linear",
+   "key": "q298",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.5.self_attn.o_proj.linear": {
+   "kind": "linear",
+   "key": "q299",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.5.self_attn.q_proj.linear": {
+   "kind": "linear",
+   "key": "q300",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.5.self_attn.v_proj.linear": {
+   "kind": "linear",
+   "key": "q301",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.6.mlp.down_proj.linear": {
+   "kind": "linear",
+   "key": "q302",
+   "shape": [
+    768,
+    3072
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    768,
+    24
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.6.mlp.gate_proj.linear": {
+   "kind": "linear",
+   "key": "q303",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.6.mlp.up_proj.linear": {
+   "kind": "linear",
+   "key": "q304",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.6.self_attn.k_proj.linear": {
+   "kind": "linear",
+   "key": "q305",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.6.self_attn.o_proj.linear": {
+   "kind": "linear",
+   "key": "q306",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.6.self_attn.q_proj.linear": {
+   "kind": "linear",
+   "key": "q307",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.6.self_attn.v_proj.linear": {
+   "kind": "linear",
+   "key": "q308",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.7.mlp.down_proj.linear": {
+   "kind": "linear",
+   "key": "q309",
+   "shape": [
+    768,
+    3072
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    768,
+    24
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.7.mlp.gate_proj.linear": {
+   "kind": "linear",
+   "key": "q310",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.7.mlp.up_proj.linear": {
+   "kind": "linear",
+   "key": "q311",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.7.self_attn.k_proj.linear": {
+   "kind": "linear",
+   "key": "q312",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.7.self_attn.o_proj.linear": {
+   "kind": "linear",
+   "key": "q313",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.7.self_attn.q_proj.linear": {
+   "kind": "linear",
+   "key": "q314",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.7.self_attn.v_proj.linear": {
+   "kind": "linear",
+   "key": "q315",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.8.mlp.down_proj.linear": {
+   "kind": "linear",
+   "key": "q316",
+   "shape": [
+    768,
+    3072
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    768,
+    24
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.8.mlp.gate_proj.linear": {
+   "kind": "linear",
+   "key": "q317",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.8.mlp.up_proj.linear": {
+   "kind": "linear",
+   "key": "q318",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.8.self_attn.k_proj.linear": {
+   "kind": "linear",
+   "key": "q319",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.8.self_attn.o_proj.linear": {
+   "kind": "linear",
+   "key": "q320",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.8.self_attn.q_proj.linear": {
+   "kind": "linear",
+   "key": "q321",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.8.self_attn.v_proj.linear": {
+   "kind": "linear",
+   "key": "q322",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.9.mlp.down_proj.linear": {
+   "kind": "linear",
+   "key": "q323",
+   "shape": [
+    768,
+    3072
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    768,
+    24
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.9.mlp.gate_proj.linear": {
+   "kind": "linear",
+   "key": "q324",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.9.mlp.up_proj.linear": {
+   "kind": "linear",
+   "key": "q325",
+   "shape": [
+    3072,
+    768
+   ],
+   "bits": 3,
+   "group": 128,
+   "parameters": 2359296,
+   "zero_shape": [
+    3072,
+    6
+   ],
+   "codec": "uint3-le"
+  },
+  "vision_tower.encoder.layers.9.self_attn.k_proj.linear": {
+   "kind": "linear",
+   "key": "q326",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.9.self_attn.o_proj.linear": {
+   "kind": "linear",
+   "key": "q327",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.9.self_attn.q_proj.linear": {
+   "kind": "linear",
+   "key": "q328",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.encoder.layers.9.self_attn.v_proj.linear": {
+   "kind": "linear",
+   "key": "q329",
+   "shape": [
+    768,
+    768
+   ],
+   "bits": 4,
+   "group": 128,
+   "parameters": 589824,
+   "zero_shape": [
+    768,
+    6
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.patch_embedder.position_embedding_table.0": {
+   "kind": "position",
+   "key": "q330",
+   "shape": [
+    10240,
+    768
+   ],
+   "bits": 4,
+   "group": 256,
+   "parameters": 7864320,
+   "zero_shape": [
+    10240,
+    3
+   ],
+   "codec": "uint4-le"
+  },
+  "vision_tower.patch_embedder.position_embedding_table.1": {
+   "kind": "position",
+   "key": "q331",
+   "shape": [
+    10240,
+    768
+   ],
+   "bits": 4,
+   "group": 256,
+   "parameters": 7864320,
+   "zero_shape": [
+    10240,
+    3
+   ],
+   "codec": "uint4-le"
+  }
+ },
+ "tensor_keys": [
+  "dense.embed_vision.embedding_projection.weight",
+  "dense.language_model.embed_tokens.special_ids",
+  "dense.language_model.embed_tokens.special_values",
+  "dense.language_model.embedding_projection.weight",
+  "dense.language_model.layers.0.input_layernorm.weight",
+  "dense.language_model.layers.0.layer_scalar",
+  "dense.language_model.layers.0.ple_block.post_per_layer_input_norm.weight",
+  "dense.language_model.layers.0.post_attention_layernorm.weight",
+  "dense.language_model.layers.0.post_feedforward_layernorm.weight",
+  "dense.language_model.layers.0.pre_feedforward_layernorm.weight",
+  "dense.language_model.layers.0.self_attn.k_norm.weight",
+  "dense.language_model.layers.0.self_attn.q_norm.weight",
+  "dense.language_model.layers.1.input_layernorm.weight",
+  "dense.language_model.layers.1.layer_scalar",
+  "dense.language_model.layers.1.ple_block.post_per_layer_input_norm.weight",
+  "dense.language_model.layers.1.post_attention_layernorm.weight",
+  "dense.language_model.layers.1.post_feedforward_layernorm.weight",
+  "dense.language_model.layers.1.pre_feedforward_layernorm.weight",
+  "dense.language_model.layers.1.self_attn.k_norm.weight",
+  "dense.language_model.layers.1.self_attn.q_norm.weight",
+  "dense.language_model.layers.10.input_layernorm.weight",
+  "dense.language_model.layers.10.layer_scalar",
+  "dense.language_model.layers.10.ple_block.post_per_layer_input_norm.weight",
+  "dense.language_model.layers.10.post_attention_layernorm.weight",
+  "dense.language_model.layers.10.post_feedforward_layernorm.weight",
+  "dense.language_model.layers.10.pre_feedforward_layernorm.weight",
+  "dense.language_model.layers.10.self_attn.k_norm.weight",
+  "dense.language_model.layers.10.self_attn.q_norm.weight",
+  "dense.language_model.layers.11.input_layernorm.weight",
+  "dense.language_model.layers.11.layer_scalar",
+  "dense.language_model.layers.11.ple_block.post_per_layer_input_norm.weight",
+  "dense.language_model.layers.11.post_attention_layernorm.weight",
+  "dense.language_model.layers.11.post_feedforward_layernorm.weight",
+  "dense.language_model.layers.11.pre_feedforward_layernorm.weight",
+  "dense.language_model.layers.11.self_attn.k_norm.weight",
+  "dense.language_model.layers.11.self_attn.q_norm.weight",
+  "dense.language_model.layers.12.input_layernorm.weight",
+  "dense.language_model.layers.12.layer_scalar",
+  "dense.language_model.layers.12.ple_block.post_per_layer_input_norm.weight",
+  "dense.language_model.layers.12.post_attention_layernorm.weight",
+  "dense.language_model.layers.12.post_feedforward_layernorm.weight",
+  "dense.language_model.layers.12.pre_feedforward_layernorm.weight",
+  "dense.language_model.layers.12.self_attn.k_norm.weight",
+  "dense.language_model.layers.12.self_attn.q_norm.weight",
+  "dense.language_model.layers.13.input_layernorm.weight",
+  "dense.language_model.layers.13.layer_scalar",
+  "dense.language_model.layers.13.ple_block.post_per_layer_input_norm.weight",
+  "dense.language_model.layers.13.post_attention_layernorm.weight",
+  "dense.language_model.layers.13.post_feedforward_layernorm.weight",
+  "dense.language_model.layers.13.pre_feedforward_layernorm.weight",
+  "dense.language_model.layers.13.self_attn.k_norm.weight",
+  "dense.language_model.layers.13.self_attn.q_norm.weight",
+  "dense.language_model.layers.14.input_layernorm.weight",
+  "dense.language_model.layers.14.layer_scalar",
+  "dense.language_model.layers.14.ple_block.post_per_layer_input_norm.weight",
+  "dense.language_model.layers.14.post_attention_layernorm.weight",
+  "dense.language_model.layers.14.post_feedforward_layernorm.weight",
+  "dense.language_model.layers.14.pre_feedforward_layernorm.weight",
+  "dense.language_model.layers.14.self_attn.k_norm.weight",
+  "dense.language_model.layers.14.self_attn.q_norm.weight",
+  "dense.language_model.layers.15.input_layernorm.weight",
+  "dense.language_model.layers.15.layer_scalar",
+  "dense.language_model.layers.15.ple_block.post_per_layer_input_norm.weight",
+  "dense.language_model.layers.15.post_attention_layernorm.weight",
+  "dense.language_model.layers.15.post_feedforward_layernorm.weight",
+  "dense.language_model.layers.15.pre_feedforward_layernorm.weight",
+  "dense.language_model.layers.15.self_attn.k_norm.weight",
+  "dense.language_model.layers.15.self_attn.q_norm.weight",
+  "dense.language_model.layers.16.input_layernorm.weight",
+  "dense.language_model.layers.16.layer_scalar",
+  "dense.language_model.layers.16.ple_block.post_per_layer_input_norm.weight",
+  "dense.language_model.layers.16.post_attention_layernorm.weight",
+  "dense.language_model.layers.16.post_feedforward_layernorm.weight",
+  "dense.language_model.layers.16.pre_feedforward_layernorm.weight",
+  "dense.language_model.layers.16.self_attn.k_norm.weight",
+  "dense.language_model.layers.16.self_attn.q_norm.weight",
+  "dense.language_model.layers.17.input_layernorm.weight",
+  "dense.language_model.layers.17.layer_scalar",
+  "dense.language_model.layers.17.ple_block.post_per_layer_input_norm.weight",
+  "dense.language_model.layers.17.post_attention_layernorm.weight",
+  "dense.language_model.layers.17.post_feedforward_layernorm.weight",
+  "dense.language_model.layers.17.pre_feedforward_layernorm.weight",
+  "dense.language_model.layers.17.self_attn.k_norm.weight",
+  "dense.language_model.layers.17.self_attn.q_norm.weight",
+  "dense.language_model.layers.18.input_layernorm.weight",
+  "dense.language_model.layers.18.layer_scalar",
+  "dense.language_model.layers.18.ple_block.post_per_layer_input_norm.weight",
+  "dense.language_model.layers.18.post_attention_layernorm.weight",
+  "dense.language_model.layers.18.post_feedforward_layernorm.weight",
+  "dense.language_model.layers.18.pre_feedforward_layernorm.weight",
+  "dense.language_model.layers.18.self_attn.k_norm.weight",
+  "dense.language_model.layers.18.self_attn.q_norm.weight",
+  "dense.language_model.layers.19.input_layernorm.weight",
+  "dense.language_model.layers.19.layer_scalar",
+  "dense.language_model.layers.19.ple_block.post_per_layer_input_norm.weight",
+  "dense.language_model.layers.19.post_attention_layernorm.weight",
+  "dense.language_model.layers.19.post_feedforward_layernorm.weight",
+  "dense.language_model.layers.19.pre_feedforward_layernorm.weight",
+  "dense.language_model.layers.19.self_attn.k_norm.weight",
+  "dense.language_model.layers.19.self_attn.q_norm.weight",
+  "dense.language_model.layers.2.input_layernorm.weight",
+  "dense.language_model.layers.2.layer_scalar",
+  "dense.language_model.layers.2.ple_block.post_per_layer_input_norm.weight",
+  "dense.language_model.layers.2.post_attention_layernorm.weight",
+  "dense.language_model.layers.2.post_feedforward_layernorm.weight",
+  "dense.language_model.layers.2.pre_feedforward_layernorm.weight",
+  "dense.language_model.layers.2.self_attn.k_norm.weight",
+  "dense.language_model.layers.2.self_attn.q_norm.weight",
+  "dense.language_model.layers.20.input_layernorm.weight",
+  "dense.language_model.layers.20.layer_scalar",
+  "dense.language_model.layers.20.ple_block.post_per_layer_input_norm.weight",
+  "dense.language_model.layers.20.post_attention_layernorm.weight",
+  "dense.language_model.layers.20.post_feedforward_layernorm.weight",
+  "dense.language_model.layers.20.pre_feedforward_layernorm.weight",
+  "dense.language_model.layers.20.self_attn.k_norm.weight",
+  "dense.language_model.layers.20.self_attn.q_norm.weight",
+  "dense.language_model.layers.21.input_layernorm.weight",
+  "dense.language_model.layers.21.layer_scalar",
+  "dense.language_model.layers.21.ple_block.post_per_layer_input_norm.weight",
+  "dense.language_model.layers.21.post_attention_layernorm.weight",
+  "dense.language_model.layers.21.post_feedforward_layernorm.weight",
+  "dense.language_model.layers.21.pre_feedforward_layernorm.weight",
+  "dense.language_model.layers.21.self_attn.k_norm.weight",
+  "dense.language_model.layers.21.self_attn.q_norm.weight",
+  "dense.language_model.layers.22.input_layernorm.weight",
+  "dense.language_model.layers.22.layer_scalar",
+  "dense.language_model.layers.22.ple_block.post_per_layer_input_norm.weight",
+  "dense.language_model.layers.22.post_attention_layernorm.weight",
+  "dense.language_model.layers.22.post_feedforward_layernorm.weight",
+  "dense.language_model.layers.22.pre_feedforward_layernorm.weight",
+  "dense.language_model.layers.22.self_attn.k_norm.weight",
+  "dense.language_model.layers.22.self_attn.q_norm.weight",
+  "dense.language_model.layers.23.input_layernorm.weight",
+  "dense.language_model.layers.23.layer_scalar",
+  "dense.language_model.layers.23.ple_block.post_per_layer_input_norm.weight",
+  "dense.language_model.layers.23.post_attention_layernorm.weight",
+  "dense.language_model.layers.23.post_feedforward_layernorm.weight",
+  "dense.language_model.layers.23.pre_feedforward_layernorm.weight",
+  "dense.language_model.layers.23.self_attn.k_norm.weight",
+  "dense.language_model.layers.23.self_attn.q_norm.weight",
+  "dense.language_model.layers.3.input_layernorm.weight",
+  "dense.language_model.layers.3.layer_scalar",
+  "dense.language_model.layers.3.ple_block.post_per_layer_input_norm.weight",
+  "dense.language_model.layers.3.post_attention_layernorm.weight",
+  "dense.language_model.layers.3.post_feedforward_layernorm.weight",
+  "dense.language_model.layers.3.pre_feedforward_layernorm.weight",
+  "dense.language_model.layers.3.self_attn.k_norm.weight",
+  "dense.language_model.layers.3.self_attn.q_norm.weight",
+  "dense.language_model.layers.4.input_layernorm.weight",
+  "dense.language_model.layers.4.layer_scalar",
+  "dense.language_model.layers.4.ple_block.post_per_layer_input_norm.weight",
+  "dense.language_model.layers.4.post_attention_layernorm.weight",
+  "dense.language_model.layers.4.post_feedforward_layernorm.weight",
+  "dense.language_model.layers.4.pre_feedforward_layernorm.weight",
+  "dense.language_model.layers.4.self_attn.k_norm.weight",
+  "dense.language_model.layers.4.self_attn.q_norm.weight",
+  "dense.language_model.layers.5.input_layernorm.weight",
+  "dense.language_model.layers.5.layer_scalar",
+  "dense.language_model.layers.5.ple_block.post_per_layer_input_norm.weight",
+  "dense.language_model.layers.5.post_attention_layernorm.weight",
+  "dense.language_model.layers.5.post_feedforward_layernorm.weight",
+  "dense.language_model.layers.5.pre_feedforward_layernorm.weight",
+  "dense.language_model.layers.5.self_attn.k_norm.weight",
+  "dense.language_model.layers.5.self_attn.q_norm.weight",
+  "dense.language_model.layers.6.input_layernorm.weight",
+  "dense.language_model.layers.6.layer_scalar",
+  "dense.language_model.layers.6.ple_block.post_per_layer_input_norm.weight",
+  "dense.language_model.layers.6.post_attention_layernorm.weight",
+  "dense.language_model.layers.6.post_feedforward_layernorm.weight",
+  "dense.language_model.layers.6.pre_feedforward_layernorm.weight",
+  "dense.language_model.layers.6.self_attn.k_norm.weight",
+  "dense.language_model.layers.6.self_attn.q_norm.weight",
+  "dense.language_model.layers.7.input_layernorm.weight",
+  "dense.language_model.layers.7.layer_scalar",
+  "dense.language_model.layers.7.ple_block.post_per_layer_input_norm.weight",
+  "dense.language_model.layers.7.post_attention_layernorm.weight",
+  "dense.language_model.layers.7.post_feedforward_layernorm.weight",
+  "dense.language_model.layers.7.pre_feedforward_layernorm.weight",
+  "dense.language_model.layers.7.self_attn.k_norm.weight",
+  "dense.language_model.layers.7.self_attn.q_norm.weight",
+  "dense.language_model.layers.8.input_layernorm.weight",
+  "dense.language_model.layers.8.layer_scalar",
+  "dense.language_model.layers.8.ple_block.post_per_layer_input_norm.weight",
+  "dense.language_model.layers.8.post_attention_layernorm.weight",
+  "dense.language_model.layers.8.post_feedforward_layernorm.weight",
+  "dense.language_model.layers.8.pre_feedforward_layernorm.weight",
+  "dense.language_model.layers.8.self_attn.k_norm.weight",
+  "dense.language_model.layers.8.self_attn.q_norm.weight",
+  "dense.language_model.layers.9.input_layernorm.weight",
+  "dense.language_model.layers.9.layer_scalar",
+  "dense.language_model.layers.9.ple_block.post_per_layer_input_norm.weight",
+  "dense.language_model.layers.9.post_attention_layernorm.weight",
+  "dense.language_model.layers.9.post_feedforward_layernorm.weight",
+  "dense.language_model.layers.9.pre_feedforward_layernorm.weight",
+  "dense.language_model.layers.9.self_attn.k_norm.weight",
+  "dense.language_model.layers.9.self_attn.q_norm.weight",
+  "dense.language_model.norm.weight",
+  "dense.language_model.ple.per_layer_projection_norm.weight",
+  "dense.vision_tower.encoder.layers.0.input_layernorm.weight",
+  "dense.vision_tower.encoder.layers.0.post_attention_layernorm.weight",
+  "dense.vision_tower.encoder.layers.0.post_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.0.pre_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.0.self_attn.k_norm.weight",
+  "dense.vision_tower.encoder.layers.0.self_attn.q_norm.weight",
+  "dense.vision_tower.encoder.layers.1.input_layernorm.weight",
+  "dense.vision_tower.encoder.layers.1.post_attention_layernorm.weight",
+  "dense.vision_tower.encoder.layers.1.post_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.1.pre_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.1.self_attn.k_norm.weight",
+  "dense.vision_tower.encoder.layers.1.self_attn.q_norm.weight",
+  "dense.vision_tower.encoder.layers.10.input_layernorm.weight",
+  "dense.vision_tower.encoder.layers.10.post_attention_layernorm.weight",
+  "dense.vision_tower.encoder.layers.10.post_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.10.pre_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.10.self_attn.k_norm.weight",
+  "dense.vision_tower.encoder.layers.10.self_attn.q_norm.weight",
+  "dense.vision_tower.encoder.layers.11.input_layernorm.weight",
+  "dense.vision_tower.encoder.layers.11.post_attention_layernorm.weight",
+  "dense.vision_tower.encoder.layers.11.post_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.11.pre_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.11.self_attn.k_norm.weight",
+  "dense.vision_tower.encoder.layers.11.self_attn.q_norm.weight",
+  "dense.vision_tower.encoder.layers.12.input_layernorm.weight",
+  "dense.vision_tower.encoder.layers.12.post_attention_layernorm.weight",
+  "dense.vision_tower.encoder.layers.12.post_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.12.pre_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.12.self_attn.k_norm.weight",
+  "dense.vision_tower.encoder.layers.12.self_attn.q_norm.weight",
+  "dense.vision_tower.encoder.layers.13.input_layernorm.weight",
+  "dense.vision_tower.encoder.layers.13.post_attention_layernorm.weight",
+  "dense.vision_tower.encoder.layers.13.post_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.13.pre_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.13.self_attn.k_norm.weight",
+  "dense.vision_tower.encoder.layers.13.self_attn.q_norm.weight",
+  "dense.vision_tower.encoder.layers.14.input_layernorm.weight",
+  "dense.vision_tower.encoder.layers.14.post_attention_layernorm.weight",
+  "dense.vision_tower.encoder.layers.14.post_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.14.pre_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.14.self_attn.k_norm.weight",
+  "dense.vision_tower.encoder.layers.14.self_attn.q_norm.weight",
+  "dense.vision_tower.encoder.layers.15.input_layernorm.weight",
+  "dense.vision_tower.encoder.layers.15.post_attention_layernorm.weight",
+  "dense.vision_tower.encoder.layers.15.post_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.15.pre_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.15.self_attn.k_norm.weight",
+  "dense.vision_tower.encoder.layers.15.self_attn.q_norm.weight",
+  "dense.vision_tower.encoder.layers.2.input_layernorm.weight",
+  "dense.vision_tower.encoder.layers.2.post_attention_layernorm.weight",
+  "dense.vision_tower.encoder.layers.2.post_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.2.pre_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.2.self_attn.k_norm.weight",
+  "dense.vision_tower.encoder.layers.2.self_attn.q_norm.weight",
+  "dense.vision_tower.encoder.layers.3.input_layernorm.weight",
+  "dense.vision_tower.encoder.layers.3.post_attention_layernorm.weight",
+  "dense.vision_tower.encoder.layers.3.post_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.3.pre_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.3.self_attn.k_norm.weight",
+  "dense.vision_tower.encoder.layers.3.self_attn.q_norm.weight",
+  "dense.vision_tower.encoder.layers.4.input_layernorm.weight",
+  "dense.vision_tower.encoder.layers.4.post_attention_layernorm.weight",
+  "dense.vision_tower.encoder.layers.4.post_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.4.pre_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.4.self_attn.k_norm.weight",
+  "dense.vision_tower.encoder.layers.4.self_attn.q_norm.weight",
+  "dense.vision_tower.encoder.layers.5.input_layernorm.weight",
+  "dense.vision_tower.encoder.layers.5.post_attention_layernorm.weight",
+  "dense.vision_tower.encoder.layers.5.post_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.5.pre_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.5.self_attn.k_norm.weight",
+  "dense.vision_tower.encoder.layers.5.self_attn.q_norm.weight",
+  "dense.vision_tower.encoder.layers.6.input_layernorm.weight",
+  "dense.vision_tower.encoder.layers.6.post_attention_layernorm.weight",
+  "dense.vision_tower.encoder.layers.6.post_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.6.pre_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.6.self_attn.k_norm.weight",
+  "dense.vision_tower.encoder.layers.6.self_attn.q_norm.weight",
+  "dense.vision_tower.encoder.layers.7.input_layernorm.weight",
+  "dense.vision_tower.encoder.layers.7.post_attention_layernorm.weight",
+  "dense.vision_tower.encoder.layers.7.post_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.7.pre_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.7.self_attn.k_norm.weight",
+  "dense.vision_tower.encoder.layers.7.self_attn.q_norm.weight",
+  "dense.vision_tower.encoder.layers.8.input_layernorm.weight",
+  "dense.vision_tower.encoder.layers.8.post_attention_layernorm.weight",
+  "dense.vision_tower.encoder.layers.8.post_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.8.pre_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.8.self_attn.k_norm.weight",
+  "dense.vision_tower.encoder.layers.8.self_attn.q_norm.weight",
+  "dense.vision_tower.encoder.layers.9.input_layernorm.weight",
+  "dense.vision_tower.encoder.layers.9.post_attention_layernorm.weight",
+  "dense.vision_tower.encoder.layers.9.post_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.9.pre_feedforward_layernorm.weight",
+  "dense.vision_tower.encoder.layers.9.self_attn.k_norm.weight",
+  "dense.vision_tower.encoder.layers.9.self_attn.q_norm.weight",
+  "dense.vision_tower.patch_embedder.input_proj.weight",
+  "q0.codes",
+  "q0.scales",
+  "q0.zeros_packed",
+  "q1.codes",
+  "q1.scales",
+  "q1.zeros_packed",
+  "q10.codes",
+  "q10.scales",
+  "q10.zeros_packed",
+  "q100.codes",
+  "q100.scales",
+  "q100.zeros_packed",
+  "q101.codes",
+  "q101.scales",
+  "q101.zeros_packed",
+  "q102.codes",
+  "q102.scales",
+  "q102.zeros_packed",
+  "q103.codes",
+  "q103.scales",
+  "q103.zeros_packed",
+  "q104.codes",
+  "q104.scales",
+  "q104.zeros_packed",
+  "q105.codes",
+  "q105.scales",
+  "q105.zeros_packed",
+  "q106.codes",
+  "q106.scales",
+  "q106.zeros_packed",
+  "q107.codes",
+  "q107.scales",
+  "q107.zeros_packed",
+  "q108.codes",
+  "q108.scales",
+  "q108.zeros_packed",
+  "q109.codes",
+  "q109.scales",
+  "q109.zeros_packed",
+  "q11.codes",
+  "q11.scales",
+  "q11.zeros_packed",
+  "q110.codes",
+  "q110.scales",
+  "q110.zeros_packed",
+  "q111.codes",
+  "q111.scales",
+  "q111.zeros_packed",
+  "q112.codes",
+  "q112.scales",
+  "q112.zeros_packed",
+  "q113.codes",
+  "q113.scales",
+  "q113.zeros_packed",
+  "q114.codes",
+  "q114.scales",
+  "q114.zeros_packed",
+  "q115.codes",
+  "q115.scales",
+  "q115.zeros_packed",
+  "q116.codes",
+  "q116.scales",
+  "q116.zeros_packed",
+  "q117.codes",
+  "q117.scales",
+  "q117.zeros_packed",
+  "q118.codes",
+  "q118.scales",
+  "q118.zeros_packed",
+  "q119.codes",
+  "q119.scales",
+  "q119.zeros_packed",
+  "q12.codes",
+  "q12.scales",
+  "q12.zeros_packed",
+  "q120.codes",
+  "q120.scales",
+  "q120.zeros_packed",
+  "q121.codes",
+  "q121.scales",
+  "q121.zeros_packed",
+  "q122.codes",
+  "q122.scales",
+  "q122.zeros_packed",
+  "q123.codes",
+  "q123.scales",
+  "q123.zeros_packed",
+  "q124.codes",
+  "q124.scales",
+  "q124.zeros_packed",
+  "q125.codes",
+  "q125.scales",
+  "q125.zeros_packed",
+  "q126.codes",
+  "q126.scales",
+  "q126.zeros_packed",
+  "q127.codes",
+  "q127.scales",
+  "q127.zeros_packed",
+  "q128.codes",
+  "q128.scales",
+  "q128.zeros_packed",
+  "q129.codes",
+  "q129.scales",
+  "q129.zeros_packed",
+  "q13.codes",
+  "q13.scales",
+  "q13.zeros_packed",
+  "q130.codes",
+  "q130.scales",
+  "q130.zeros_packed",
+  "q131.codes",
+  "q131.scales",
+  "q131.zeros_packed",
+  "q132.codes",
+  "q132.scales",
+  "q132.zeros_packed",
+  "q133.codes",
+  "q133.scales",
+  "q133.zeros_packed",
+  "q134.codes",
+  "q134.scales",
+  "q134.zeros_packed",
+  "q135.codes",
+  "q135.scales",
+  "q135.zeros_packed",
+  "q136.codes",
+  "q136.scales",
+  "q136.zeros_packed",
+  "q137.codes",
+  "q137.scales",
+  "q137.zeros_packed",
+  "q138.codes",
+  "q138.scales",
+  "q138.zeros_packed",
+  "q139.codes",
+  "q139.scales",
+  "q139.zeros_packed",
+  "q14.codes",
+  "q14.scales",
+  "q14.zeros_packed",
+  "q140.codes",
+  "q140.scales",
+  "q140.zeros_packed",
+  "q141.codes",
+  "q141.scales",
+  "q141.zeros_packed",
+  "q142.codes",
+  "q142.scales",
+  "q142.zeros_packed",
+  "q143.codes",
+  "q143.scales",
+  "q143.zeros_packed",
+  "q144.codes",
+  "q144.scales",
+  "q144.zeros_packed",
+  "q145.codes",
+  "q145.scales",
+  "q145.zeros_packed",
+  "q146.codes",
+  "q146.scales",
+  "q146.zeros_packed",
+  "q147.codes",
+  "q147.scales",
+  "q147.zeros_packed",
+  "q148.codes",
+  "q148.scales",
+  "q148.zeros_packed",
+  "q149.codes",
+  "q149.scales",
+  "q149.zeros_packed",
+  "q15.codes",
+  "q15.scales",
+  "q15.zeros_packed",
+  "q150.codes",
+  "q150.scales",
+  "q150.zeros_packed",
+  "q151.codes",
+  "q151.scales",
+  "q151.zeros_packed",
+  "q152.codes",
+  "q152.scales",
+  "q152.zeros_packed",
+  "q153.codes",
+  "q153.scales",
+  "q153.zeros_packed",
+  "q154.codes",
+  "q154.scales",
+  "q154.zeros_packed",
+  "q155.codes",
+  "q155.scales",
+  "q155.zeros_packed",
+  "q156.codes",
+  "q156.scales",
+  "q156.zeros_packed",
+  "q157.codes",
+  "q157.scales",
+  "q157.zeros_packed",
+  "q158.codes",
+  "q158.scales",
+  "q158.zeros_packed",
+  "q159.codes",
+  "q159.scales",
+  "q159.zeros_packed",
+  "q16.codes",
+  "q16.scales",
+  "q16.zeros_packed",
+  "q160.codes",
+  "q160.scales",
+  "q160.zeros_packed",
+  "q161.codes",
+  "q161.scales",
+  "q161.zeros_packed",
+  "q162.codes",
+  "q162.scales",
+  "q162.zeros_packed",
+  "q163.codes",
+  "q163.scales",
+  "q163.zeros_packed",
+  "q164.codes",
+  "q164.scales",
+  "q164.zeros_packed",
+  "q165.codes",
+  "q165.scales",
+  "q165.zeros_packed",
+  "q166.codes",
+  "q166.scales",
+  "q166.zeros_packed",
+  "q167.codes",
+  "q167.scales",
+  "q167.zeros_packed",
+  "q168.codes",
+  "q168.scales",
+  "q168.zeros_packed",
+  "q169.codes",
+  "q169.scales",
+  "q169.zeros_packed",
+  "q17.codes",
+  "q17.scales",
+  "q17.zeros_packed",
+  "q170.codes",
+  "q170.scales",
+  "q170.zeros_packed",
+  "q171.codes",
+  "q171.scales",
+  "q171.zeros_packed",
+  "q172.codes",
+  "q172.scales",
+  "q172.zeros_packed",
+  "q173.codes",
+  "q173.scales",
+  "q173.zeros_packed",
+  "q174.codes",
+  "q174.scales",
+  "q174.zeros_packed",
+  "q175.codes",
+  "q175.scales",
+  "q175.zeros_packed",
+  "q176.codes",
+  "q176.scales",
+  "q176.zeros_packed",
+  "q177.codes",
+  "q177.scales",
+  "q177.zeros_packed",
+  "q178.codes",
+  "q178.scales",
+  "q178.zeros_packed",
+  "q179.codes",
+  "q179.scales",
+  "q179.zeros_packed",
+  "q18.codes",
+  "q18.scales",
+  "q18.zeros_packed",
+  "q180.codes",
+  "q180.scales",
+  "q180.zeros_packed",
+  "q181.codes",
+  "q181.scales",
+  "q181.zeros_packed",
+  "q182.codes",
+  "q182.scales",
+  "q182.zeros_packed",
+  "q183.codes",
+  "q183.scales",
+  "q183.zeros_packed",
+  "q184.codes",
+  "q184.scales",
+  "q184.zeros_packed",
+  "q185.codes",
+  "q185.scales",
+  "q185.zeros_packed",
+  "q186.codes",
+  "q186.scales",
+  "q186.zeros_packed",
+  "q187.codes",
+  "q187.scales",
+  "q187.zeros_packed",
+  "q188.codes",
+  "q188.scales",
+  "q188.zeros_packed",
+  "q189.codes",
+  "q189.scales",
+  "q189.zeros_packed",
+  "q19.codes",
+  "q19.scales",
+  "q19.zeros_packed",
+  "q190.codes",
+  "q190.scales",
+  "q190.zeros_packed",
+  "q191.codes",
+  "q191.scales",
+  "q191.zeros_packed",
+  "q192.codes",
+  "q192.scales",
+  "q192.zeros_packed",
+  "q193.codes",
+  "q193.scales",
+  "q193.zeros_packed",
+  "q194.codes",
+  "q194.scales",
+  "q194.zeros_packed",
+  "q195.codes",
+  "q195.scales",
+  "q195.zeros_packed",
+  "q196.codes",
+  "q196.scales",
+  "q196.zeros_packed",
+  "q197.codes",
+  "q197.scales",
+  "q197.zeros_packed",
+  "q198.codes",
+  "q198.scales",
+  "q198.zeros_packed",
+  "q199.codes",
+  "q199.scales",
+  "q199.zeros_packed",
+  "q2.codes",
+  "q2.scales",
+  "q2.zeros_packed",
+  "q20.codes",
+  "q20.scales",
+  "q20.zeros_packed",
+  "q200.codes",
+  "q200.scales",
+  "q200.zeros_packed",
+  "q201.codes",
+  "q201.scales",
+  "q201.zeros_packed",
+  "q202.codes",
+  "q202.scales",
+  "q202.zeros_packed",
+  "q203.codes",
+  "q203.scales",
+  "q203.zeros_packed",
+  "q204.codes",
+  "q204.scales",
+  "q204.zeros_packed",
+  "q205.codes",
+  "q205.scales",
+  "q205.zeros_packed",
+  "q206.codes",
+  "q206.scales",
+  "q206.zeros_packed",
+  "q207.codes",
+  "q207.scales",
+  "q207.zeros_packed",
+  "q208.codes",
+  "q208.scales",
+  "q208.zeros_packed",
+  "q209.codes",
+  "q209.scales",
+  "q209.zeros_packed",
+  "q21.codes",
+  "q21.scales",
+  "q21.zeros_packed",
+  "q210.codes",
+  "q210.scales",
+  "q210.zeros_packed",
+  "q211.codes",
+  "q211.scales",
+  "q211.zeros_packed",
+  "q212.codes",
+  "q212.scales",
+  "q212.zeros_packed",
+  "q213.codes",
+  "q213.scales",
+  "q213.zeros_packed",
+  "q214.codes",
+  "q214.scales",
+  "q214.zeros_packed",
+  "q215.codes",
+  "q215.scales",
+  "q215.zeros_packed",
+  "q216.codes",
+  "q216.scales",
+  "q216.zeros_packed",
+  "q217.codes",
+  "q217.scales",
+  "q217.zeros_packed",
+  "q218.codes",
+  "q218.scales",
+  "q218.zeros_packed",
+  "q219.codes",
+  "q219.scales",
+  "q219.zeros_packed",
+  "q22.codes",
+  "q22.scales",
+  "q22.zeros_packed",
+  "q220.codes",
+  "q220.scales",
+  "q220.zeros_packed",
+  "q221.codes",
+  "q221.scales",
+  "q221.zeros_packed",
+  "q222.codes",
+  "q222.scales",
+  "q222.zeros_packed",
+  "q223.codes",
+  "q223.scales",
+  "q223.zeros_packed",
+  "q224.codes",
+  "q224.scales",
+  "q224.zeros_packed",
+  "q225.codes",
+  "q225.scales",
+  "q225.zeros_packed",
+  "q226.codes",
+  "q226.scales",
+  "q226.zeros_packed",
+  "q227.codes",
+  "q227.scales",
+  "q227.zeros_packed",
+  "q228.codes",
+  "q228.scales",
+  "q228.zeros_packed",
+  "q229.codes",
+  "q229.scales",
+  "q229.zeros_packed",
+  "q23.codes",
+  "q23.scales",
+  "q23.zeros_packed",
+  "q230.codes",
+  "q230.scales",
+  "q230.zeros_packed",
+  "q231.codes",
+  "q231.scales",
+  "q231.zeros_packed",
+  "q232.codes",
+  "q232.scales",
+  "q232.zeros_packed",
+  "q233.codes",
+  "q233.scales",
+  "q233.zeros_packed",
+  "q234.codes",
+  "q234.scales",
+  "q234.zeros_packed",
+  "q235.codes",
+  "q235.scales",
+  "q235.zeros_packed",
+  "q236.codes",
+  "q236.scales",
+  "q236.zeros_packed",
+  "q237.codes",
+  "q237.scales",
+  "q237.zeros_packed",
+  "q238.codes",
+  "q238.scales",
+  "q238.zeros_packed",
+  "q239.codes",
+  "q239.scales",
+  "q239.zeros_packed",
+  "q24.codes",
+  "q24.scales",
+  "q24.zeros_packed",
+  "q240.codes",
+  "q240.scales",
+  "q240.zeros_packed",
+  "q241.codes",
+  "q241.scales",
+  "q241.zeros_packed",
+  "q242.codes",
+  "q242.scales",
+  "q242.zeros_packed",
+  "q243.codes",
+  "q243.scales",
+  "q243.zeros_packed",
+  "q244.codes",
+  "q244.scales",
+  "q244.zeros_packed",
+  "q245.codes",
+  "q245.scales",
+  "q245.zeros_packed",
+  "q246.codes",
+  "q246.scales",
+  "q246.zeros_packed",
+  "q247.codes",
+  "q247.scales",
+  "q247.zeros_packed",
+  "q248.codes",
+  "q248.scales",
+  "q248.zeros_packed",
+  "q249.codes",
+  "q249.scales",
+  "q249.zeros_packed",
+  "q25.codes",
+  "q25.scales",
+  "q25.zeros_packed",
+  "q250.codes",
+  "q250.scales",
+  "q250.zeros_packed",
+  "q251.codes",
+  "q251.scales",
+  "q251.zeros_packed",
+  "q252.codes",
+  "q252.scales",
+  "q252.zeros_packed",
+  "q253.codes",
+  "q253.scales",
+  "q253.zeros_packed",
+  "q254.codes",
+  "q254.scales",
+  "q254.zeros_packed",
+  "q255.codes",
+  "q255.scales",
+  "q255.zeros_packed",
+  "q256.codes",
+  "q256.scales",
+  "q256.zeros_packed",
+  "q257.codes",
+  "q257.scales",
+  "q257.zeros_packed",
+  "q258.codes",
+  "q258.scales",
+  "q258.zeros_packed",
+  "q259.codes",
+  "q259.scales",
+  "q259.zeros_packed",
+  "q26.codes",
+  "q26.scales",
+  "q26.zeros_packed",
+  "q260.codes",
+  "q260.scales",
+  "q260.zeros_packed",
+  "q261.codes",
+  "q261.scales",
+  "q261.zeros_packed",
+  "q262.codes",
+  "q262.scales",
+  "q262.zeros_packed",
+  "q263.codes",
+  "q263.scales",
+  "q263.zeros_packed",
+  "q264.codes",
+  "q264.scales",
+  "q264.zeros_packed",
+  "q265.codes",
+  "q265.scales",
+  "q265.zeros_packed",
+  "q266.codes",
+  "q266.scales",
+  "q266.zeros_packed",
+  "q267.codes",
+  "q267.scales",
+  "q267.zeros_packed",
+  "q268.codes",
+  "q268.scales",
+  "q268.zeros_packed",
+  "q269.codes",
+  "q269.scales",
+  "q269.zeros_packed",
+  "q27.codes",
+  "q27.scales",
+  "q27.zeros_packed",
+  "q270.codes",
+  "q270.scales",
+  "q270.zeros_packed",
+  "q271.codes",
+  "q271.scales",
+  "q271.zeros_packed",
+  "q272.codes",
+  "q272.scales",
+  "q272.zeros_packed",
+  "q273.codes",
+  "q273.scales",
+  "q273.zeros_packed",
+  "q274.codes",
+  "q274.scales",
+  "q274.zeros_packed",
+  "q275.codes",
+  "q275.scales",
+  "q275.zeros_packed",
+  "q276.codes",
+  "q276.scales",
+  "q276.zeros_packed",
+  "q277.codes",
+  "q277.scales",
+  "q277.zeros_packed",
+  "q278.codes",
+  "q278.scales",
+  "q278.zeros_packed",
+  "q279.codes",
+  "q279.scales",
+  "q279.zeros_packed",
+  "q28.codes",
+  "q28.scales",
+  "q28.zeros_packed",
+  "q280.codes",
+  "q280.scales",
+  "q280.zeros_packed",
+  "q281.codes",
+  "q281.scales",
+  "q281.zeros_packed",
+  "q282.codes",
+  "q282.scales",
+  "q282.zeros_packed",
+  "q283.codes",
+  "q283.scales",
+  "q283.zeros_packed",
+  "q284.codes",
+  "q284.scales",
+  "q284.zeros_packed",
+  "q285.codes",
+  "q285.scales",
+  "q285.zeros_packed",
+  "q286.codes",
+  "q286.scales",
+  "q286.zeros_packed",
+  "q287.codes",
+  "q287.scales",
+  "q287.zeros_packed",
+  "q288.codes",
+  "q288.scales",
+  "q288.zeros_packed",
+  "q289.codes",
+  "q289.scales",
+  "q289.zeros_packed",
+  "q29.codes",
+  "q29.scales",
+  "q29.zeros_packed",
+  "q290.codes",
+  "q290.scales",
+  "q290.zeros_packed",
+  "q291.codes",
+  "q291.scales",
+  "q291.zeros_packed",
+  "q292.codes",
+  "q292.scales",
+  "q292.zeros_packed",
+  "q293.codes",
+  "q293.scales",
+  "q293.zeros_packed",
+  "q294.codes",
+  "q294.scales",
+  "q294.zeros_packed",
+  "q295.codes",
+  "q295.scales",
+  "q295.zeros_packed",
+  "q296.codes",
+  "q296.scales",
+  "q296.zeros_packed",
+  "q297.codes",
+  "q297.scales",
+  "q297.zeros_packed",
+  "q298.codes",
+  "q298.scales",
+  "q298.zeros_packed",
+  "q299.codes",
+  "q299.scales",
+  "q299.zeros_packed",
+  "q3.codes",
+  "q3.scales",
+  "q3.zeros_packed",
+  "q30.codes",
+  "q30.scales",
+  "q30.zeros_packed",
+  "q300.codes",
+  "q300.scales",
+  "q300.zeros_packed",
+  "q301.codes",
+  "q301.scales",
+  "q301.zeros_packed",
+  "q302.codes",
+  "q302.scales",
+  "q302.zeros_packed",
+  "q303.codes",
+  "q303.scales",
+  "q303.zeros_packed",
+  "q304.codes",
+  "q304.scales",
+  "q304.zeros_packed",
+  "q305.codes",
+  "q305.scales",
+  "q305.zeros_packed",
+  "q306.codes",
+  "q306.scales",
+  "q306.zeros_packed",
+  "q307.codes",
+  "q307.scales",
+  "q307.zeros_packed",
+  "q308.codes",
+  "q308.scales",
+  "q308.zeros_packed",
+  "q309.codes",
+  "q309.scales",
+  "q309.zeros_packed",
+  "q31.codes",
+  "q31.scales",
+  "q31.zeros_packed",
+  "q310.codes",
+  "q310.scales",
+  "q310.zeros_packed",
+  "q311.codes",
+  "q311.scales",
+  "q311.zeros_packed",
+  "q312.codes",
+  "q312.scales",
+  "q312.zeros_packed",
+  "q313.codes",
+  "q313.scales",
+  "q313.zeros_packed",
+  "q314.codes",
+  "q314.scales",
+  "q314.zeros_packed",
+  "q315.codes",
+  "q315.scales",
+  "q315.zeros_packed",
+  "q316.codes",
+  "q316.scales",
+  "q316.zeros_packed",
+  "q317.codes",
+  "q317.scales",
+  "q317.zeros_packed",
+  "q318.codes",
+  "q318.scales",
+  "q318.zeros_packed",
+  "q319.codes",
+  "q319.scales",
+  "q319.zeros_packed",
+  "q32.codes",
+  "q32.scales",
+  "q32.zeros_packed",
+  "q320.codes",
+  "q320.scales",
+  "q320.zeros_packed",
+  "q321.codes",
+  "q321.scales",
+  "q321.zeros_packed",
+  "q322.codes",
+  "q322.scales",
+  "q322.zeros_packed",
+  "q323.codes",
+  "q323.scales",
+  "q323.zeros_packed",
+  "q324.codes",
+  "q324.scales",
+  "q324.zeros_packed",
+  "q325.codes",
+  "q325.scales",
+  "q325.zeros_packed",
+  "q326.codes",
+  "q326.scales",
+  "q326.zeros_packed",
+  "q327.codes",
+  "q327.scales",
+  "q327.zeros_packed",
+  "q328.codes",
+  "q328.scales",
+  "q328.zeros_packed",
+  "q329.codes",
+  "q329.scales",
+  "q329.zeros_packed",
+  "q33.codes",
+  "q33.scales",
+  "q33.zeros_packed",
+  "q330.codes",
+  "q330.scales",
+  "q330.zeros_packed",
+  "q331.codes",
+  "q331.scales",
+  "q331.zeros_packed",
+  "q34.codes",
+  "q34.scales",
+  "q34.zeros_packed",
+  "q35.codes",
+  "q35.scales",
+  "q35.zeros_packed",
+  "q36.codes",
+  "q36.scales",
+  "q36.zeros_packed",
+  "q37.codes",
+  "q37.scales",
+  "q37.zeros_packed",
+  "q38.codes",
+  "q38.scales",
+  "q38.zeros_packed",
+  "q39.codes",
+  "q39.scales",
+  "q39.zeros_packed",
+  "q4.codes",
+  "q4.scales",
+  "q4.zeros_packed",
+  "q40.codes",
+  "q40.scales",
+  "q40.zeros_packed",
+  "q41.codes",
+  "q41.scales",
+  "q41.zeros_packed",
+  "q42.codes",
+  "q42.scales",
+  "q42.zeros_packed",
+  "q43.codes",
+  "q43.scales",
+  "q43.zeros_packed",
+  "q44.codes",
+  "q44.scales",
+  "q44.zeros_packed",
+  "q45.codes",
+  "q45.scales",
+  "q45.zeros_packed",
+  "q46.codes",
+  "q46.scales",
+  "q46.zeros_packed",
+  "q47.codes",
+  "q47.scales",
+  "q47.zeros_packed",
+  "q48.codes",
+  "q48.scales",
+  "q48.zeros_packed",
+  "q49.codes",
+  "q49.scales",
+  "q49.zeros_packed",
+  "q5.codes",
+  "q5.scales",
+  "q5.zeros_packed",
+  "q50.codes",
+  "q50.scales",
+  "q50.zeros_packed",
+  "q51.codes",
+  "q51.scales",
+  "q51.zeros_packed",
+  "q52.codes",
+  "q52.scales",
+  "q52.zeros_packed",
+  "q53.codes",
+  "q53.scales",
+  "q53.zeros_packed",
+  "q54.codes",
+  "q54.scales",
+  "q54.zeros_packed",
+  "q55.codes",
+  "q55.scales",
+  "q55.zeros_packed",
+  "q56.codes",
+  "q56.scales",
+  "q56.zeros_packed",
+  "q57.codes",
+  "q57.scales",
+  "q57.zeros_packed",
+  "q58.codes",
+  "q58.scales",
+  "q58.zeros_packed",
+  "q59.codes",
+  "q59.scales",
+  "q59.zeros_packed",
+  "q6.codes",
+  "q6.scales",
+  "q6.zeros_packed",
+  "q60.codes",
+  "q60.scales",
+  "q60.zeros_packed",
+  "q61.codes",
+  "q61.scales",
+  "q61.zeros_packed",
+  "q62.codes",
+  "q62.scales",
+  "q62.zeros_packed",
+  "q63.codes",
+  "q63.scales",
+  "q63.zeros_packed",
+  "q64.codes",
+  "q64.scales",
+  "q64.zeros_packed",
+  "q65.codes",
+  "q65.scales",
+  "q65.zeros_packed",
+  "q66.codes",
+  "q66.scales",
+  "q66.zeros_packed",
+  "q67.codes",
+  "q67.scales",
+  "q67.zeros_packed",
+  "q68.codes",
+  "q68.scales",
+  "q68.zeros_packed",
+  "q69.codes",
+  "q69.scales",
+  "q69.zeros_packed",
+  "q7.codes",
+  "q7.scales",
+  "q7.zeros_packed",
+  "q70.codes",
+  "q70.scales",
+  "q70.zeros_packed",
+  "q71.codes",
+  "q71.scales",
+  "q71.zeros_packed",
+  "q72.codes",
+  "q72.scales",
+  "q72.zeros_packed",
+  "q73.codes",
+  "q73.scales",
+  "q73.zeros_packed",
+  "q74.codes",
+  "q74.scales",
+  "q74.zeros_packed",
+  "q75.codes",
+  "q75.scales",
+  "q75.zeros_packed",
+  "q76.codes",
+  "q76.scales",
+  "q76.zeros_packed",
+  "q77.codes",
+  "q77.scales",
+  "q77.zeros_packed",
+  "q78.codes",
+  "q78.scales",
+  "q78.zeros_packed",
+  "q79.codes",
+  "q79.scales",
+  "q79.zeros_packed",
+  "q8.codes",
+  "q8.scales",
+  "q8.zeros_packed",
+  "q80.codes",
+  "q80.scales",
+  "q80.zeros_packed",
+  "q81.codes",
+  "q81.scales",
+  "q81.zeros_packed",
+  "q82.codes",
+  "q82.scales",
+  "q82.zeros_packed",
+  "q83.codes",
+  "q83.scales",
+  "q83.zeros_packed",
+  "q84.codes",
+  "q84.scales",
+  "q84.zeros_packed",
+  "q85.codes",
+  "q85.scales",
+  "q85.zeros_packed",
+  "q86.codes",
+  "q86.scales",
+  "q86.zeros_packed",
+  "q87.codes",
+  "q87.scales",
+  "q87.zeros_packed",
+  "q88.codes",
+  "q88.scales",
+  "q88.zeros_packed",
+  "q89.codes",
+  "q89.scales",
+  "q89.zeros_packed",
+  "q9.codes",
+  "q9.scales",
+  "q9.zeros_packed",
+  "q90.codes",
+  "q90.scales",
+  "q90.zeros_packed",
+  "q91.codes",
+  "q91.scales",
+  "q91.zeros_packed",
+  "q92.codes",
+  "q92.scales",
+  "q92.zeros_packed",
+  "q93.codes",
+  "q93.scales",
+  "q93.zeros_packed",
+  "q94.codes",
+  "q94.scales",
+  "q94.zeros_packed",
+  "q95.codes",
+  "q95.scales",
+  "q95.zeros_packed",
+  "q96.codes",
+  "q96.scales",
+  "q96.zeros_packed",
+  "q97.codes",
+  "q97.scales",
+  "q97.zeros_packed",
+  "q98.codes",
+  "q98.scales",
+  "q98.zeros_packed",
+  "q99.codes",
+  "q99.scales",
+  "q99.zeros_packed"
+ ]
+}
