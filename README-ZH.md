@@ -22,7 +22,7 @@ WorldSeek-Embedding-Mini 把文本、图像和图文组合编码为同一空间�
 - 官网：https://www.worldseek-ai.com/
 - ModelScope: https://modelscope.cn/models/WorldSeek-AI/WorldSeek-Embedding-Mini
 - Hugging Face: https://huggingface.co/WorldSeek-AI/WorldSeek-Embedding-Mini 
-- 技术报告：即将发布
+- 技术报告：https://arxiv.org/abs/2612.28382
 
 ---
 
@@ -326,13 +326,14 @@ WorldSeek-Embedding-Mini 以 [Google EmbeddingGemma 2](https://huggingface.co/go
 如果你在研究或项目中使用本模型，请引用本模型发布，并同时引用上述上游模型：
 
 ```bibtex
-@misc{worldseek_embedding_mini,
-  title        = {WorldSeek-Embedding-Mini},
-  author       = {{WorldSeek Team}},
-  year         = {2026},
-  howpublished = {Model release},
-  url          = {https://huggingface.co/WorldSeek-AI/WorldSeek-Embedding-Mini},
-  note         = {ModelScope: https://modelscope.cn/models/WorldSeek-AI/WorldSeek-Embedding-Mini}
+@misc{wen2026worldseekembeddingmini196mbmultimodal,
+      title={WorldSeek-Embedding-Mini: 196 MB Multimodal Embeddings via Grid-Native Distillation}, 
+      author={Dailiang Wen and Zhaocheng Lin and Yijun Liang and Zhaokai Liang},
+      year={2026},
+      eprint={2612.28382},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2612.28382}, 
 }
 ```
 
