@@ -40,7 +40,7 @@ WorldSeek-Embedding-Mini encodes text, images and image–text pairs into one sp
 - Website: https://www.worldseek-ai.com/
 - ModelScope: https://modelscope.cn/models/WorldSeek-AI/WorldSeek-Embedding-Mini
 - Hugging Face: https://huggingface.co/WorldSeek-AI/WorldSeek-Embedding-Mini
-- Technical report: coming soon
+- Technical report: https://arxiv.org/abs/2612.28382
 
 ---
 
@@ -348,13 +348,14 @@ WorldSeek-Embedding-Mini is built on [Google EmbeddingGemma 2](https://huggingfa
 If you use this model in research or a project, please cite this release together with the upstream models above:
 
 ```bibtex
-@misc{worldseek_embedding_mini,
-  title        = {WorldSeek-Embedding-Mini},
-  author       = {{WorldSeek Team}},
-  year         = {2026},
-  howpublished = {Model release},
-  url          = {https://huggingface.co/WorldSeek-AI/WorldSeek-Embedding-Mini},
-  note         = {ModelScope: https://modelscope.cn/models/WorldSeek-AI/WorldSeek-Embedding-Mini}
+@misc{wen2026worldseekembeddingmini196mbmultimodal,
+      title={WorldSeek-Embedding-Mini: 196 MB Multimodal Embeddings via Grid-Native Distillation}, 
+      author={Dailiang Wen and Zhaocheng Lin and Yijun Liang and Zhaokai Liang},
+      year={2026},
+      eprint={2612.28382},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2612.28382}, 
 }
 ```
 
